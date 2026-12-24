@@ -1,0 +1,406 @@
+/* Level map */
+.lvHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 24px;
+  color: var(--ink);
+  background: linear-gradient(120deg, #bfe3ee, #ffe2bd 75%);
+}
+.lvHero.world2 {
+  background: linear-gradient(120deg, #ffd08a, #f7b0a0 75%);
+}
+.lvHero.world4 {
+  background: linear-gradient(120deg, #d9ccf5, #ffe3a1 75%);
+}
+.lvHero span {
+  font-size: 13px;
+  font-weight: 800;
+}
+.lvHero h2 {
+  font: 400 clamp(32px, 5vw, 54px) / 1 var(--display);
+  text-transform: uppercase;
+}
+.lvHero p {
+  margin-top: 4px;
+  font-weight: 650;
+}
+.lvPlay {
+  flex: none;
+  padding: 17px 30px;
+  font-size: 18px;
+  background: var(--ink);
+  color: #fff;
+}
+.lvPlay:hover {
+  background: #0c4a42;
+}
+
+.lvWorlds {
+  display: grid;
+  gap: 14px;
+}
+.lvWorld {
+  --tint: #1f8f84;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.lvWorld.world2 {
+  --tint: #c9562a;
+}
+.lvWorld.world3 {
+  --tint: #2d5fa8;
+}
+.lvWorld.world4 {
+  --tint: #6b46b8;
+}
+.lvWorld header {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lvWorld header small {
+  font-weight: 800;
+  color: var(--tint);
+}
+.lvWorld h3 {
+  font: 400 26px/1.1 var(--display);
+  text-transform: uppercase;
+}
+.lvWorld header p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lvWorld header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.lvWorld ol {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.lvWorld li {
+  display: grid;
+}
+.lvCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px;
+  min-height: 168px;
+  text-align: left;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--tint) 9%, #fff);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.lvCard:not(:disabled):hover {
+  transform: translateY(-3px);
+  border-color: var(--tint);
+}
+.lvCard:focus-visible,
+.lvPlay:focus-visible {
+  outline: 3px solid #ffbd18;
+  outline-offset: 2px;
+}
+.lvCard.next {
+  border-color: var(--tint);
+}
+.lvCard:disabled {
+  color: var(--muted);
+  background: var(--wash);
+  cursor: not-allowed;
+}
+.lvNumber {
+  font: 400 26px/1 var(--display);
+  min-height: 26px;
+  color: var(--tint);
+}
+.lvCard:disabled .lvNumber {
+  color: inherit;
+}
+.lvName {
+  font-weight: 850;
+  font-size: 15px;
+}
+.lvName em {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-style: normal;
+  color: #fff;
+  background: var(--tint);
+}
+.lvAbout {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.lvCard .lvStars {
+  margin-top: auto;
+}
+.lvCard small {
+  font-size: 12px;
+  font-weight: 700;
+}
+.lvStars {
+  display: inline-flex;
+  gap: 3px;
+}
+.lvStars svg,
+.lvGoals svg {
+  color: #8c9a94;
+}
+.lvStars .on,
+.lvWorld header .on,
+.lvGoals .on svg {
+  color: #d99500;
+  fill: #ffc21f;
+}
+
+/* In play */
+.lvCanvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lvHud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.lvProgress {
+  height: calc(6px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  background: #06302b66;
+}
+.lvProgress i {
+  display: block;
+  height: 6px;
+  background: #ffc21f;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.lvHudRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 68px 0 12px;
+}
+.lvChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  color: #fff;
+  background: #06302bd9;
+  font-variant-numeric: tabular-nums;
+}
+.lvChip svg {
+  color: #b9cbc6;
+}
+.lvChip svg.on {
+  color: #ff6b6b;
+  fill: #ff6b6b;
+}
+.lvChip b {
+  font-size: 17px;
+  font-weight: 850;
+}
+.lvChip small {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.lvClock svg,
+.lvRival svg {
+  color: #6ff0e2;
+}
+.lvClock.low,
+.lvRival.low {
+  color: #2a0d0d;
+  background: #ffc21f;
+}
+.lvClock.low svg,
+.lvRival.low svg {
+  color: inherit;
+}
+.lvScore {
+  margin-left: auto;
+}
+.lvCombo {
+  display: grid;
+  gap: 3px;
+  min-width: 74px;
+}
+.lvCombo > i {
+  height: 5px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ffffff33;
+}
+.lvCombo i i {
+  display: block;
+  height: 100%;
+  background: #ffc21f;
+  transform-origin: left;
+}
+.lvBanner {
+  position: absolute;
+  top: calc(82px + env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  text-align: center;
+}
+.lvBanner span {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 99px;
+  color: #06302b;
+  background: #fffaf0f2;
+  font-size: clamp(15px, 2.2vw, 21px);
+  font-weight: 850;
+  animation: lvIn 0.22s ease-out;
+}
+.lvPop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32%;
+  text-align: center;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 0 #06302b, 0 0 14px #06302b;
+  animation: lvIn 0.18s ease-out;
+}
+.lvPop b {
+  color: #ffd34d;
+}
+.lvPop.hit,
+.lvPop.trip,
+.lvPop.bump {
+  color: #ffb3a7;
+}
+@keyframes lvIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+
+.lvResult {
+  gap: 12px;
+}
+.lvGoals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 6px;
+}
+.lvGoals li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: #ffffff12;
+  color: #e6eeeb;
+  text-align: left;
+  font-weight: 700;
+}
+.lvGoals small {
+  margin-left: auto;
+  font-size: 12.5px;
+}
+.lvFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 14px;
+  color: #d5e0dc;
+}
+.lvFacts strong {
+  font-size: 22px;
+  color: #ffc21f;
+}
+
+@media (max-width: 860px) {
+  .lvWorld ol {
+    grid-template-columns: 1fr;
+  }
+  .lvCard {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    min-height: 0;
+    column-gap: 8px;
+    row-gap: 1px;
+  }
+  .lvNumber {
+    grid-row: span 2;
+  }
+  .lvAbout {
+    grid-column: 2;
+  }
+  .lvCard .lvStars {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .lvCard small {
+    grid-column: 2;
+  }
+}
+@media (max-width: 640px) {
+  .lvHero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lvHudRow {
+    gap: 5px;
+    padding-left: 8px;
+  }
+  .lvChip {
+    min-height: 34px;
+    padding: 4px 10px;
+  }
+  .lvChip small {
+    display: none;
+  }
+  .lvChip .lvCombo {
+    display: grid;
+  }
+  .lvChip b {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lvBanner span,
+  .lvPop,
+  .lvCard {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+name = "iarsa"
+main = "src/modules/arcade/services.ts"
+compatibility_date = "2026-05-01"
+
+[assets]
+directory = "./out"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/arcade/*"]
+
+# Every arcade request, per network. Generous, because a whole class can share one address.
+[[ratelimits]]
+name = "ARCADE_REQUESTS"
+namespace_id = "48101"
+simple = { limit = 300, period = 60 }
+
+# Recovery code attempts, per network.
+[[ratelimits]]
+name = "ARCADE_CODES"
+namespace_id = "48102"
+simple = { limit = 10, period = 60 }
+
+# New players, per network. A whole class may start together.
+[[ratelimits]]
+name = "ARCADE_PLAYERS"
+namespace_id = "48104"
+simple = { limit = 60, period = 60 }
+
+# Saves, per player.
+[[ratelimits]]
+name = "ARCADE_SAVES"
+namespace_id = "48103"
+simple = { limit = 30, period = 60 }
+
+# Keep this table last: the deploy workflow appends database_id to the end of this file.
+[[d1_databases]]
+binding = "ARCADE_DB"
+database_name = "iarsa-arcade"
+migrations_dir = "migrations"

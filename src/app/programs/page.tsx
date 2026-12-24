@@ -1,19 +1,24 @@
-import type { Metadata } from "next";
-import { Programs } from "@/components/sections/Programs";
-import { Gallery } from "@/components/sections/Gallery";
-import { SITE } from "@/data/site";
-
-export const metadata: Metadata = {
-  title: `Programs — ${SITE.name}`,
-  description:
-    "Beginner, Juniors Artistic and Senior Artistic skating programs at IARSA, Visakhapatnam.",
-};
-
-export default function ProgramsPage() {
+import { pageMetadata } from "@/shared/seo";
+import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { Weekly } from "./Weekly";
+export const metadata = pageMetadata("/programs");
+export default function Classes() {
   return (
-    <main>
-      <Programs />
-      <Gallery />
-    </main>
+    <div className="page">
+      <section className="wrap schedule">
+        <div className="lineTitle">
+          <h1>Class schedule.</h1>
+          <Link className="textLink" href="/contact#visit">
+            <MapPin size={16} />
+            Shivaji Park · MVP Colony
+          </Link>
+        </div>
+        <Weekly />
+        <Link className="textLink" href="/contact?program=Slalom">
+          Ask about slalom availability <ArrowUpRight />
+        </Link>
+      </section>
+    </div>
   );
 }

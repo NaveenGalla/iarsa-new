@@ -1,0 +1,211 @@
+/* Animated IARSA seal: skates roll in, the arch rises off them, the
+   ribbon unfurls, and the eagle flies down and settles into place. */
+.logoMark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 82px;
+  aspect-ratio: 1092 / 964;
+  color: inherit;
+}
+.logoMark i,
+.logoMark .l-eagle {
+  position: absolute;
+  inset: 0;
+}
+.logoMark i {
+  background: currentColor;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.logoMark .l-wingL {
+  transform-origin: 45.6% 59%;
+}
+.logoMark .l-wingR {
+  transform-origin: 53.5% 59%;
+}
+.logoMark .l-eagle {
+  transform-origin: 50% 55%;
+}
+
+.logoMark .l-skateL {
+  animation: logoRollL 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.logoMark .l-skateR {
+  animation: logoRollR 0.7s 0.08s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.logoMark .l-arch {
+  animation: logoRise 0.7s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.logoMark .l-archText {
+  animation: logoDrop 0.5s 0.95s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.logoMark .l-ribbon {
+  animation: logoUnfurl 0.6s 0.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.logoMark .l-ribbonText {
+  animation: logoFade 0.45s 1.05s ease-out both;
+}
+.logoMark .l-eagle {
+  animation: logoLand 1.7s 0.55s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.logoMark .l-wingL {
+  animation: logoFlapL 1.7s 0.55s ease-in-out both;
+}
+.logoMark .l-wingR {
+  animation: logoFlapR 1.7s 0.55s ease-in-out both;
+}
+/* declared after the shorthands so they are not reset; every part waits in its start pose until .play */
+.logoMark:not(.play) i,
+.logoMark:not(.play) .l-eagle {
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.logoMark.play i,
+.logoMark.play .l-eagle {
+  animation-play-state: running;
+}
+/* a single wingbeat on hover, once it has landed */
+.logoMark.done i,
+.logoMark.done .l-eagle {
+  animation: none;
+}
+.logoMark.done:hover .l-wingL,
+a:hover > .logoMark.done .l-wingL {
+  animation: logoBeatL 0.6s ease-in-out;
+}
+.logoMark.done:hover .l-wingR,
+a:hover > .logoMark.done .l-wingR {
+  animation: logoBeatR 0.6s ease-in-out;
+}
+
+@keyframes logoRollL {
+  from {
+    opacity: 0;
+    transform: translateX(-45%) rotate(-10deg);
+  }
+}
+@keyframes logoRollR {
+  from {
+    opacity: 0;
+    transform: translateX(45%) rotate(10deg);
+  }
+}
+@keyframes logoRise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes logoDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+}
+@keyframes logoUnfurl {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes logoFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes logoLand {
+  0% {
+    opacity: 0;
+    transform: translateY(-75%) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(5%) scale(1.03);
+  }
+  90% {
+    transform: translateY(-1.5%) scale(1);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* wings beat down three times while descending, then open out to the
+   raised pose of the original drawing */
+@keyframes logoFlapL {
+  0%,
+  22%,
+  44%,
+  66% {
+    transform: rotate(0);
+  }
+  11%,
+  33%,
+  55% {
+    transform: rotate(-38deg);
+  }
+  80% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes logoFlapR {
+  0%,
+  22%,
+  44%,
+  66% {
+    transform: rotate(0);
+  }
+  11%,
+  33%,
+  55% {
+    transform: rotate(38deg);
+  }
+  80% {
+    transform: rotate(12deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes logoBeatL {
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+@keyframes logoBeatR {
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoMark i,
+  .logoMark .l-eagle,
+  .logoMark.done:hover i,
+  a:hover > .logoMark.done i {
+    animation: none !important;
+  }
+}
+
+.brand .logoMark {
+  margin-right: 6px;
+}
+footer .brand .logoMark {
+  width: 230px;
+}
+@media (max-width: 760px) {
+  .brand .logoMark {
+    width: 46px;
+  }
+}

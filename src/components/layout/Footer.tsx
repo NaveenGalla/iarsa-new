@@ -5,7 +5,7 @@ const FOOTER_LINKS = [
   { href: "/#about", label: "About" },
   { href: "/#programs", label: "Programs" },
   { href: "/#gallery", label: "Gallery" },
-  { href: "/#team", label: "Team" },
+  { href: "/coaches", label: "Coaches" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },

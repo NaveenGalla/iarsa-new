@@ -19,9 +19,9 @@ export const PROGRAMS: Program[] = [
     schedule: "Tue, Wed, Fri, Sat & Sun",
     timings: ["Morning: 5:00 AM – 6:30 AM", "Evening: 5:00 PM – 6:30 PM"],
     description:
-      "Introduction to roller skating — balance, basic moves, and confidence on wheels in a safe and fun environment.",
+      "Learn to balance, turn and stop on roller skates. Beginners of all ages are welcome.",
     highlights: [
-      "Certified professional instructors",
+      "Balance and stopping skills",
       "Safe, caring environment",
       "Morning & evening batches",
       "Mon & Thu are holidays",
@@ -39,7 +39,7 @@ export const PROGRAMS: Program[] = [
       "Weekends: 5:00 AM – 8:30 AM & 4:00 PM – 5:30 PM",
     ],
     description:
-      "Artistic skating program combining technique and creativity. Prepares juniors for state and national competitions.",
+      "Link steps and spins into a routine set to music and prepare for state and national events.",
     highlights: [
       "Artistic & figure skating",
       "Weekend morning sessions",
@@ -59,7 +59,7 @@ export const PROGRAMS: Program[] = [
       "Weekends: 5:00 AM – 8:30 AM & 6:00 PM – 8:30 PM",
     ],
     description:
-      "Advanced artistic skating for experienced skaters. Intensive training for International, National, State and District competitions.",
+      "Refine competition routines and train for district, state, national and international events.",
     highlights: [
       "International level training",
       "Gold, Silver & Bronze medalists",

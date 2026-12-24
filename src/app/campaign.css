@@ -1,0 +1,781 @@
+.discipline .wrap {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding: 4vw 0;
+}
+.discipline .btn {
+  margin-top: 2vw;
+}
+.paths .sportPoster {
+  min-height: 0;
+  aspect-ratio: 1.48;
+  border-radius: 12px;
+}
+.finder,
+.finder article {
+  border-radius: 12px;
+}
+:root {
+  --nav: clamp(76px, 7.4vw, 110px);
+}
+.masthead {
+  border: 0;
+}
+header.homeNav {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+.brand {
+  letter-spacing: -0.04em;
+}
+.brand svg {
+  color: inherit;
+  transform: skew(-12deg);
+}
+.masthead .btn,
+.posterIntro .btn {
+  padding: 5px 5px 5px 22px;
+  gap: 20px;
+}
+.masthead .btn svg,
+.posterIntro .btn svg {
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+}
+.homeNav .btn {
+  background: var(--paper);
+  color: var(--ink);
+}
+.homeNav .btn svg {
+  background: var(--ink);
+  color: white;
+}
+.masthead .btn:hover svg,
+.posterIntro .btn:hover svg {
+  transform: rotate(45deg);
+  background: white;
+  color: var(--ink);
+}
+.masthead nav {
+  gap: 2.25vw;
+}
+.masthead nav a {
+  font-weight: 730;
+}
+.masthead nav a:after {
+  background: currentColor;
+}
+.campaign {
+  height: clamp(650px, 100svh, 78vw);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 22% 30%,
+    #ffdb4e,
+    #ffbf14 52%,
+    #e69705
+  );
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 85% 42%, #09654d, #003329 63%);
+  clip-path: polygon(74% 0, 100% 0, 100% 100%, 63% 100%, 34% 87%);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reverse .surface {
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 55% 100%, 34% 81%);
+}
+.campaign h1 {
+  position: absolute;
+  inset: 0;
+  font-size: min(14.8vw, 25svh);
+  color: #fffdf0;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.campaign h1 span {
+  position: absolute;
+  top: 29%;
+  left: 4%;
+  animation: enter 0.7s;
+}
+.campaign h1 span + span {
+  left: auto;
+  right: 4%;
+  top: 44%;
+}
+.showpiece {
+  width: min(38vw, 65svh);
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: arrive 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+}
+.boot {
+  width: 100%;
+  overflow: visible;
+}
+.showpiece .boot {
+  transform: rotate(-24deg);
+  animation: drift 7s ease-in-out infinite;
+  filter: drop-shadow(-1vw 2vw 1.1vw #2c190536)
+    drop-shadow(-8vw 5vw 0.4vw #642f0626);
+}
+.showpiece:after {
+  content: "";
+  position: absolute;
+  bottom: -4%;
+  left: 9%;
+  width: 71%;
+  height: 5%;
+  background: #181a0a55;
+  filter: blur(11px);
+  border-radius: 50%;
+  transform: rotate(-6deg);
+  z-index: -1;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(16%, 10%) rotate(23deg) scale(0.8);
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-2%) rotate(-19deg);
+  }
+}
+.posterIntro,
+.switcher,
+.watch {
+  position: absolute;
+  bottom: 7%;
+  left: 5%;
+}
+.posterIntro p {
+  font-size: clamp(20px, 1.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin-bottom: 1em;
+}
+.posterIntro .btn:hover {
+  background: #0b4739;
+  color: white;
+}
+.switcher {
+  left: auto;
+  right: 5%;
+  color: var(--paper);
+  text-align: right;
+}
+.switcher a,
+.switcher div,
+.watch,
+.switcher button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.switcher a {
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 30px);
+  letter-spacing: -0.035em;
+}
+.switcher small {
+  font: 600 12px monospace;
+  color: #ffcf43;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+}
+.switcher div {
+  justify-content: end;
+  margin-top: 20px;
+}
+.switcher button {
+  justify-content: center;
+  border: 1px solid #ffffff80;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+.switcher button:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+.watch {
+  bottom: auto;
+  top: 24%;
+  right: 5%;
+  left: auto;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+.watch svg {
+  box-sizing: content-box;
+  padding: 13px;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+}
+.watch:hover svg {
+  background: white;
+  color: var(--ink);
+}
+h2,
+.footHeadline a,
+.discipline h1 {
+  transform: none;
+  padding: 0;
+  text-transform: none;
+  font:
+    700 clamp(42px, 5.2vw, 104px)/1.04 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+h2 em,
+.discipline em,
+.archive em {
+  font:
+    italic 1.14em/0.89 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  color: inherit;
+}
+.paths .sportPoster,
+.discipline {
+  background: var(--red);
+  color: var(--ink);
+}
+.slalom .sportPoster {
+  background: var(--accent);
+  color: white;
+}
+.routineTrack .sportPoster:after {
+  display: none;
+}
+.sportPoster .boot {
+  position: absolute;
+  width: 57%;
+  left: 28%;
+  top: 1%;
+  transform: rotate(-22deg);
+  filter: drop-shadow(-24px 25px 12px #10261640);
+  transition: 0.6s;
+  z-index: -1;
+}
+.sportPoster:hover .boot {
+  transform: rotate(-12deg) scale(1.09);
+}
+.discipline .boot {
+  max-width: 530px;
+  margin: auto;
+  transform: rotate(-17deg);
+  filter: drop-shadow(-20px 26px 12px #32250d42);
+}
+.discipline p {
+  max-width: 26em;
+  margin: 24px 0;
+}
+.discipline .identity,
+.since span {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.finder {
+  background: var(--wash-strong);
+}
+.finder button[aria-pressed="true"],
+.roster small {
+  color: var(--accent);
+}
+.finder button[aria-pressed="true"] svg {
+  color: inherit;
+}
+.finder article .kicker,
+footer .kicker,
+.archive em {
+  color: var(--red);
+}
+.since {
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  justify-items: center;
+  padding: 10%;
+  gap: 25px;
+  border-radius: 12px;
+}
+.since strong {
+  font: 400 13vw/1 var(--display);
+  color: var(--red);
+}
+.footHeadline a {
+  font-size: 1.6em;
+}
+@media (max-width: 970px) {
+  .homeNav .menu {
+    color: white;
+  }
+  .masthead nav.open {
+    gap: 24px;
+  }
+  .campaign {
+    height: clamp(640px, 85svh, 94vw);
+  }
+  .showpiece {
+    width: 49vw;
+  }
+  .campaign h1 span {
+    left: 4%;
+  }
+  .campaign h1 span + span {
+    right: 4%;
+  }
+}
+@media (max-width: 820px) {
+  .discipline .wrap {
+    grid-template-columns: 1fr;
+    padding-block: 44px;
+  }
+  .discipline .boot {
+    width: 75%;
+  }
+  .since strong {
+    font-size: 26vw;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .campaign {
+    height: max(680px, 100svh);
+  }
+  .surface {
+    clip-path: polygon(90% 0, 100% 0, 100% 100%, 0 100%, 0 81%);
+  }
+  .reverse .surface {
+    clip-path: polygon(84% 0, 100% 0, 100% 100%, 0 100%, 0 78%);
+  }
+  .homeNav .menu {
+    color: var(--ink);
+    background: var(--paper);
+    border-radius: 50%;
+    padding: 7px;
+    margin-left: 8px;
+  }
+  .masthead .btn,
+  .posterIntro .btn {
+    font-size: 13px;
+    gap: 12px;
+    padding: 4px 4px 4px 16px;
+  }
+  .masthead .btn svg,
+  .posterIntro .btn svg {
+    width: 31px;
+    height: 31px;
+  }
+  .campaign h1 {
+    font-size: min(24vw, 14svh);
+  }
+  .campaign h1 span {
+    top: 15%;
+    left: 5%;
+  }
+  .campaign h1 span + span {
+    top: 62%;
+    right: 5%;
+  }
+  .showpiece {
+    width: min(77vw, 43svh);
+    top: 46%;
+    left: 51%;
+  }
+  .posterIntro {
+    bottom: 4%;
+    color: white;
+  }
+  .posterIntro p {
+    font-size: clamp(15px, 3.7vw, 24px);
+  }
+  .posterIntro .btn {
+    background: var(--red);
+    color: var(--ink);
+  }
+  .posterIntro .btn svg {
+    background: var(--ink);
+    color: white;
+  }
+  .switcher {
+    bottom: 4%;
+  }
+  .switcher small {
+    display: none;
+  }
+  .switcher a {
+    font-size: clamp(12px, 3.3vw, 18px);
+    gap: 3px;
+  }
+  .switcher div {
+    margin-top: 14px;
+  }
+  .switcher button {
+    width: 39px;
+    height: 39px;
+  }
+  .watch {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 971px) {
+  .homeNav nav {
+    margin-right: 8vw;
+  }
+}
+/* seven links: tighten up on smaller laptops so they clear the logo and the hero */
+@media (min-width: 971px) and (max-width: 1240px) {
+  .masthead nav {
+    gap: 1.25vw;
+    margin-left: 2vw;
+  }
+  .masthead nav a {
+    font-size: 13.5px;
+  }
+  /* Arcade keeps just its gamepad icon here; the name stays for screen readers */
+  .masthead nav a[href="/games"] {
+    font-size: 0;
+    gap: 0;
+  }
+  .homeNav nav {
+    margin-right: 6vw;
+  }
+}
+@media (max-width: 380px) {
+  .posterIntro p {
+    font-size: 13px;
+  }
+  .switcher a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 740px) and (max-height: 610px) {
+  .showpiece {
+    width: min(73vw, 290px);
+  }
+  .campaign h1 {
+    font-size: min(23vw, 92px);
+  }
+}
+.routineTools,
+.routineToggle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.routineToggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  justify-content: center;
+}
+.routineToggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sportPoster .routine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 500px) {
+  .paths .sportPoster {
+    aspect-ratio: 1.14;
+  }
+  .sportPoster h3 {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+  .sportPoster .kicker {
+    font-size: 12px;
+  }
+}
+.paths .duo {
+  position: relative;
+  overflow: clip;
+  gap: clamp(16px, 1.5vw, 26px);
+}
+.paths .sportPoster {
+  min-height: 310px;
+  aspect-ratio: 1.55;
+  padding: 6%;
+  border-radius: 24px;
+  color: #34211b;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-content: stretch;
+  align-items: center;
+}
+.artistic .sportPoster {
+  background: radial-gradient(
+    ellipse at 70% 47%,
+    #fff0cf,
+    color-mix(in srgb, var(--red) 55%, var(--paper)) 68%,
+    color-mix(in srgb, var(--red) 65%, var(--paper))
+  );
+}
+.slalom .sportPoster {
+  background: radial-gradient(
+    ellipse at 70% 47%,
+    #e7fff6,
+    color-mix(in srgb, var(--accent) 24%, var(--paper)) 68%,
+    color-mix(in srgb, var(--accent) 32%, var(--paper))
+  );
+  color: var(--ink);
+}
+.sportPoster .performer {
+  position: absolute;
+  width: 68%;
+  height: 100%;
+  right: -1%;
+  top: 0;
+  z-index: -1;
+}
+.sportPoster .routineCopy {
+  width: 40%;
+}
+.sportPoster .routineCopy h3 {
+  font:
+    800 clamp(34px, 3.75vw, 76px)/1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.08em;
+  text-transform: none;
+}
+.sportPoster .routineCopy p {
+  font-size: clamp(13px, 1.03vw, 18px);
+  margin-top: 15px;
+  max-width: 17em;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.paths .sportPoster b {
+  position: static;
+  background: var(--ink);
+  color: white;
+}
+.routineLink:hover b {
+  transform: rotate(45deg);
+}
+@media (max-width: 1080px) {
+  .paths .duo {
+    grid-template-columns: 1fr;
+  }
+  .paths .sportPoster {
+    aspect-ratio: 1.75;
+  }
+  .sportPoster .routineCopy h3 {
+    font-size: 7vw;
+  }
+  .sportPoster .routineCopy p {
+    font-size: clamp(14px, 2.35vw, 20px);
+  }
+}
+@media (max-width: 560px) {
+  .paths .sportPoster {
+    aspect-ratio: 1.14;
+    min-height: 280px;
+    padding: 5%;
+  }
+  .sportPoster .routineCopy h3 {
+    font-size: 8vw;
+  }
+  .sportPoster .routineCopy p {
+    font-size: clamp(12px, 3.15vw, 16px);
+    margin-top: 10px;
+  }
+  .sportPoster .performer {
+    width: 69%;
+    height: 86%;
+    top: 7%;
+    right: -2%;
+  }
+  .sportPoster .routineCopy {
+    width: 40%;
+  }
+}
+.sportPoster .performer .stillFrame,
+.sportPoster .routine {
+  transform: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.routineTrack {
+  min-width: 0;
+}
+.paths .routineTrack .sportPoster {
+  width: 100%;
+  max-height: min(70svh, 680px);
+  padding: 0;
+  display: block;
+}
+.routineLink {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  height: 100%;
+  padding: 6%;
+}
+.routineLink:focus-visible {
+  outline-offset: -5px;
+}
+.routineTrack .performer {
+  z-index: 1;
+
+  isolation: isolate;
+}
+.routineTrack .performer:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #258bff;
+}
+.routineTrack .performer:disabled {
+  pointer-events: none;
+}
+.routineTrack .routineToggle {
+  color: var(--ink);
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  z-index: 2;
+  background: #ffffff70;
+  border: 0;
+}
+.routineTrack .routineToggle:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+.routineLink .routineCopy {
+  position: relative;
+  z-index: 2;
+}
+.demonstration .sportPoster {
+  min-height: 0;
+  height: clamp(245px, min(42vw, 62svh), 640px);
+  border-radius: 24px;
+}
+.demonstration .performer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.demonstration .performer .stillFrame {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+}
+@media (max-width: 820px) {
+  .demonstration .sportPoster {
+    height: min(80vw, 55svh);
+  }
+}
+@media (max-height: 500px) {
+  .paths .routineTrack .sportPoster {
+    min-height: 230px;
+    padding: 0;
+  }
+  .paths .routineCopy h3 {
+    font-size: 34px;
+  }
+  .paths .routineCopy p {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .demonstration .sportPoster {
+    height: 52svh;
+  }
+}
+
+.demonstration .sportPoster {
+  background-position: center;
+  background-size: 145% 100%;
+}
+
+@media (max-width: 560px), (max-height: 500px) {
+  .routineLink {
+    padding: 5%;
+  }
+  .routineTrack .routineToggle {
+    width: 42px;
+    height: 42px;
+    top: 3%;
+  }
+}
+
+/* Hero Nationals Pill */
+.heroAwardPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff8e1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+  width: fit-content;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 15%, transparent);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.heroAwardPill svg:first-child {
+  color: var(--red);
+  flex: none;
+}
+
+.heroAwardPill:hover {
+  background: white;
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .heroAwardPill {
+    font-size: 12px;
+    padding: 4px 9px;
+    gap: 5px;
+    margin-bottom: 8px;
+    background: #031e17d9;
+    border: 1px solid color-mix(in srgb, var(--red) 53%, transparent);
+    max-width: 90vw;
+  }
+
+  .heroAwardPill span {
+    white-space: nowrap;
+  }
+}

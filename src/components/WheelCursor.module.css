@@ -1,0 +1,165 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2147483646;
+  display: none;
+}
+
+.cursor {
+  position: fixed;
+  inset: -1px auto auto -1px;
+  pointer-events: none;
+  z-index: 2147483647;
+  display: none;
+  will-change: transform;
+  filter: drop-shadow(0 2px 5px #062e2466);
+}
+
+.rolling,
+.rolling * {
+  cursor: none !important;
+}
+
+.rolling .cursor,
+.rolling .canvas {
+  display: block;
+}
+
+.cursor svg {
+  overflow: visible;
+  display: block;
+}
+
+.tip {
+  transform-origin: 1.5px 1.5px;
+  transition: transform 0.12s ease;
+}
+
+.boot {
+  transform-origin: 0 0;
+  transition: opacity 0.14s ease;
+}
+
+.wheelA {
+  transform-origin: -6.5px 6.8px;
+}
+
+.wheelB {
+  transform-origin: 5.5px 6.8px;
+}
+
+.butterfly,
+.cursor[data-butterfly] .boot {
+  display: none;
+}
+
+.cursor[data-butterfly] .butterfly {
+  display: inline;
+}
+
+.cursor[data-butterfly] .wings {
+  transform-origin: 0 0;
+  animation: flutter 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes flutter {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.57);
+  }
+}
+
+.cursor[data-action] .tip {
+  transform: scale(1.15);
+  fill: #ffbd18;
+  stroke: #062e24;
+}
+
+.cursor[data-pressed] .tip {
+  transform: scale(0.88);
+}
+
+.cursor[data-pressed] .wings {
+  animation-duration: 0.14s;
+}
+
+.flight {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.flight svg {
+  position: absolute;
+  left: -21px;
+  top: -21px;
+  filter: drop-shadow(0 2px 2px #38254240);
+  animation: bob 1.6s ease-in-out infinite alternate;
+}
+.flight .wings {
+  transform-origin: 0 0;
+  animation: flutter 0.29s ease-in-out infinite alternate;
+}
+@media (max-width: 1080px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .flight {
+    display: block;
+    animation: visit 12s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-4px) rotate(-22deg);
+  }
+  to {
+    transform: translateY(5px) rotate(20deg);
+  }
+}
+/* Drift along the outer edges and cross above and below the skaters. */
+@keyframes visit {
+  0%,
+  100% {
+    transform: translate(45%, 14%);
+  }
+  12% {
+    transform: translate(66%, 5%);
+  }
+  17% {
+    transform: translate(82%, 8%);
+  }
+  23% {
+    transform: translate(92%, 21%);
+  }
+  35% {
+    transform: translate(74%, 46%);
+  }
+  46% {
+    transform: translate(47%, 59%);
+  }
+  57% {
+    transform: translate(47%, 79%);
+  }
+  68% {
+    transform: translate(78%, 94%);
+  }
+  79% {
+    transform: translate(92%, 69%);
+  }
+  84% {
+    transform: translate(52%, 73%);
+  }
+  92% {
+    transform: translate(51%, 46%);
+  }
+}
+
+/* The two card controls also pause the shared butterfly together. */
+.flight:not(:has(~ * button:enabled canvas)),
+.flight:not(:has(~ * button:enabled canvas)) :is(svg, .wings) {
+  animation-play-state: paused;
+}

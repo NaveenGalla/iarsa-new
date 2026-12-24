@@ -7,7 +7,7 @@ const GALLERY_ITEMS = [
   { id: 2, alt: "Advanced speed skating training", aspect: "aspect-video" },
   { id: 3, alt: "Competition day — district finals", aspect: "aspect-square" },
   { id: 4, alt: "Artistic skating performance", aspect: "aspect-square" },
-  { id: 5, alt: "Coach Lakshman Rao demonstrating technique", aspect: "aspect-video" },
+  { id: 5, alt: "Skating technique demonstration", aspect: "aspect-video" },
   { id: 6, alt: "Annual skating showcase", aspect: "aspect-square" },
 ];
 

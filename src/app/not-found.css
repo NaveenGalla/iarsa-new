@@ -1,0 +1,16 @@
+.notFound {
+  min-height: 60svh;
+  padding-block: clamp(48px, 9vw, 140px);
+}
+.notFound p {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 18px;
+}
+.notFoundLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 32px;
+}

@@ -1,0 +1,408 @@
+{
+  "title": "IARSA Achievements – lifetime overview",
+  "academy": "Indian Amateur Roller Sports Academy (IARSA), Visakhapatnam",
+  "supersedes": "/workspace/iarsa/website-stats-2026-12-17.json (that file used the raw 1,157-row export without removing the duplicate registration, giving 982 medals)",
+  "privacy": "Aggregates only. No skater names, because parents entered these achievements for registration, not publication.",
+  "lifetime_totals": {
+    "gold": 298,
+    "silver": 409,
+    "bronze": 272,
+    "medals": 979,
+    "basis": "Career medals entered on the registration portal (deduplicated, as of 1 Oct 2026) + 45 medals from the 64th National Roller Skating Championship 2026",
+    "career_portal_medals": 934,
+    "nationals_2026_medals": 45
+  },
+  "skater_counts": {
+    "portal_skaters_with_achievements": 84,
+    "portal_skaters_with_at_least_one_medal": 81,
+    "nationals_2026_medal_winning_skaters": 34,
+    "nationals_2026_medalists_not_in_portal_achievements": 5,
+    "combined_skaters_with_achievements": 89,
+    "combined_skaters_with_at_least_one_medal": 86,
+    "portal_skaters_with_international_or_national_level_medal": 65
+  },
+  "by_level": {
+    "lifetime": [
+      {
+        "level": "International",
+        "gold": 5,
+        "silver": 7,
+        "bronze": 7,
+        "medals": 19,
+        "participated": 3,
+        "entries": 22
+      },
+      {
+        "level": "Open International",
+        "gold": 7,
+        "silver": 4,
+        "bronze": 1,
+        "medals": 12,
+        "participated": 0,
+        "entries": 12
+      },
+      {
+        "level": "National",
+        "gold": 91,
+        "silver": 127,
+        "bronze": 88,
+        "medals": 306,
+        "participated": 66,
+        "entries": 327,
+        "includes_nationals_2026": {
+          "gold": 17,
+          "silver": 18,
+          "bronze": 10,
+          "medals": 45
+        }
+      },
+      {
+        "level": "Open National",
+        "gold": 19,
+        "silver": 43,
+        "bronze": 23,
+        "medals": 85,
+        "participated": 55,
+        "entries": 140
+      },
+      {
+        "level": "State",
+        "gold": 62,
+        "silver": 105,
+        "bronze": 63,
+        "medals": 230,
+        "participated": 8,
+        "entries": 238
+      },
+      {
+        "level": "District",
+        "gold": 114,
+        "silver": 123,
+        "bronze": 90,
+        "medals": 327,
+        "participated": 88,
+        "entries": 415
+      }
+    ],
+    "career_portal_only": [
+      {
+        "level": "International",
+        "gold": 5,
+        "silver": 7,
+        "bronze": 7,
+        "medals": 19,
+        "participated": 3,
+        "entries": 22
+      },
+      {
+        "level": "Open International",
+        "gold": 7,
+        "silver": 4,
+        "bronze": 1,
+        "medals": 12,
+        "participated": 0,
+        "entries": 12
+      },
+      {
+        "level": "National",
+        "gold": 74,
+        "silver": 109,
+        "bronze": 78,
+        "medals": 261,
+        "participated": 66,
+        "entries": 327
+      },
+      {
+        "level": "Open National",
+        "gold": 19,
+        "silver": 43,
+        "bronze": 23,
+        "medals": 85,
+        "participated": 55,
+        "entries": 140
+      },
+      {
+        "level": "State",
+        "gold": 62,
+        "silver": 105,
+        "bronze": 63,
+        "medals": 230,
+        "participated": 8,
+        "entries": 238
+      },
+      {
+        "level": "District",
+        "gold": 114,
+        "silver": 123,
+        "bronze": 90,
+        "medals": 327,
+        "participated": 88,
+        "entries": 415
+      }
+    ],
+    "note": "Levels are as entered by parents on the portal. The 45 medals of the 64th Nationals 2026 are added to National. 'medals' = gold + silver + bronze; 'participated' entries are not medals."
+  },
+  "by_year": {
+    "lifetime": [
+      {
+        "year": 2016,
+        "gold": 2,
+        "silver": 0,
+        "bronze": 0,
+        "medals": 2,
+        "participated": 2,
+        "entries": 4
+      },
+      {
+        "year": 2017,
+        "gold": 2,
+        "silver": 4,
+        "bronze": 2,
+        "medals": 8,
+        "participated": 4,
+        "entries": 12
+      },
+      {
+        "year": 2018,
+        "gold": 3,
+        "silver": 4,
+        "bronze": 2,
+        "medals": 9,
+        "participated": 3,
+        "entries": 12
+      },
+      {
+        "year": 2019,
+        "gold": 13,
+        "silver": 11,
+        "bronze": 12,
+        "medals": 36,
+        "participated": 4,
+        "entries": 40
+      },
+      {
+        "year": 2020,
+        "gold": 1,
+        "silver": 6,
+        "bronze": 1,
+        "medals": 8,
+        "participated": 1,
+        "entries": 9
+      },
+      {
+        "year": 2021,
+        "gold": 20,
+        "silver": 33,
+        "bronze": 27,
+        "medals": 80,
+        "participated": 16,
+        "entries": 96
+      },
+      {
+        "year": 2022,
+        "gold": 23,
+        "silver": 25,
+        "bronze": 15,
+        "medals": 63,
+        "participated": 14,
+        "entries": 77
+      },
+      {
+        "year": 2023,
+        "gold": 60,
+        "silver": 57,
+        "bronze": 38,
+        "medals": 155,
+        "participated": 20,
+        "entries": 175
+      },
+      {
+        "year": 2024,
+        "gold": 61,
+        "silver": 94,
+        "bronze": 53,
+        "medals": 208,
+        "participated": 50,
+        "entries": 258
+      },
+      {
+        "year": 2025,
+        "gold": 77,
+        "silver": 122,
+        "bronze": 92,
+        "medals": 291,
+        "participated": 56,
+        "entries": 347
+      },
+      {
+        "year": 2026,
+        "gold": 36,
+        "silver": 53,
+        "bronze": 30,
+        "medals": 119,
+        "participated": 50,
+        "entries": 124,
+        "includes_nationals_2026": {
+          "gold": 17,
+          "silver": 18,
+          "bronze": 10,
+          "medals": 45
+        }
+      }
+    ],
+    "career_portal_only": [
+      {
+        "year": 2016,
+        "gold": 2,
+        "silver": 0,
+        "bronze": 0,
+        "medals": 2,
+        "participated": 2,
+        "entries": 4
+      },
+      {
+        "year": 2017,
+        "gold": 2,
+        "silver": 4,
+        "bronze": 2,
+        "medals": 8,
+        "participated": 4,
+        "entries": 12
+      },
+      {
+        "year": 2018,
+        "gold": 3,
+        "silver": 4,
+        "bronze": 2,
+        "medals": 9,
+        "participated": 3,
+        "entries": 12
+      },
+      {
+        "year": 2019,
+        "gold": 13,
+        "silver": 11,
+        "bronze": 12,
+        "medals": 36,
+        "participated": 4,
+        "entries": 40
+      },
+      {
+        "year": 2020,
+        "gold": 1,
+        "silver": 6,
+        "bronze": 1,
+        "medals": 8,
+        "participated": 1,
+        "entries": 9
+      },
+      {
+        "year": 2021,
+        "gold": 20,
+        "silver": 33,
+        "bronze": 27,
+        "medals": 80,
+        "participated": 16,
+        "entries": 96
+      },
+      {
+        "year": 2022,
+        "gold": 23,
+        "silver": 25,
+        "bronze": 15,
+        "medals": 63,
+        "participated": 14,
+        "entries": 77
+      },
+      {
+        "year": 2023,
+        "gold": 60,
+        "silver": 57,
+        "bronze": 38,
+        "medals": 155,
+        "participated": 20,
+        "entries": 175
+      },
+      {
+        "year": 2024,
+        "gold": 61,
+        "silver": 94,
+        "bronze": 53,
+        "medals": 208,
+        "participated": 50,
+        "entries": 258
+      },
+      {
+        "year": 2025,
+        "gold": 77,
+        "silver": 122,
+        "bronze": 92,
+        "medals": 291,
+        "participated": 56,
+        "entries": 347
+      },
+      {
+        "year": 2026,
+        "gold": 19,
+        "silver": 35,
+        "bronze": 20,
+        "medals": 74,
+        "participated": 50,
+        "entries": 124
+      }
+    ],
+    "note": "Year is the year the parent entered for each achievement. The 45 medals of the 64th Nationals (Dec 2026) are added to 2026. The portal data runs to 1 Oct 2026, so 2026 portal entries are from before the Nationals."
+  },
+  "career_portal_summary": {
+    "raw_rows_in_export": 1157,
+    "rows_removed_as_duplicates": 3,
+    "rows_after_dedupe": 1154,
+    "raw_totals": {
+      "gold": 281,
+      "silver": 392,
+      "bronze": 264,
+      "medals": 937,
+      "participated": 220,
+      "entries": 1157
+    },
+    "deduped_totals": {
+      "gold": 281,
+      "silver": 391,
+      "bronze": 262,
+      "medals": 934,
+      "participated": 220,
+      "entries": 1154
+    },
+    "rows_from_draft_applications": 38,
+    "rows_added_by_admin_not_parent": 4,
+    "registrations": 84
+  },
+  "dedupe_log": [
+    {
+      "what": "One skater had two registrations under the same RSFI number, each listing the same 3 achievements (2026 Open Nationals, 8-10: Solo Dance Bronze, Quartet Silver, Couple Dance Bronze).",
+      "removed": "3 rows from the earlier registration (last updated 29 Sep 2026 11:35 IST, tournament typed 'OPEN NATIONAS')",
+      "kept": "3 rows from the later registration (last updated 29 Sep 2026 11:55 IST, tournament 'KERALA OPEN NATIONALS')",
+      "effect": "Open National medals -3 (silver -1, bronze -2); 2026 medals -3; total medals 937 -> 934"
+    }
+  ],
+  "other_duplicate_checks": "Checked for identical rows within a registration (none) and for same skater/year/level/event/category pairs. The other repeats are different tournaments (e.g. Open Nationals in Chennai and in Kerala, or the 58th and 59th Nationals) or different results, so they were kept.",
+  "sources": [
+    {
+      "name": "Registration portal achievements export",
+      "file": "/workspace/iarsa/achievements-2026-12-16.csv",
+      "as_of": "1 Oct 2026 (04:06 IST)",
+      "note": "Self-reported by parents (4 of the rows were added by the academy's admin on 1 Oct 2026). Not checked against certificates."
+    },
+    {
+      "name": "IARSA Medal Winners poster, 64th National Roller Skating Championship 2026",
+      "as_of": "15 Dec 2026",
+      "note": "Official IARSA results poster supplied by Naveen."
+    }
+  ],
+  "caveats": [
+    "Career figures are parent-entered and unverified.",
+    "The portal export is from 1 Oct 2026; achievements entered after that, other than the 64th Nationals, are not included.",
+    "Suggested public wording if a round number is preferred: '970+ medals'."
+  ],
+  "generated": "17 Dec 2026"
+}

@@ -1,0 +1,392 @@
+body {
+  --gold: #ffbc64;
+  --hot: #c24e24;
+  --volt: var(--gold);
+  --paper: #faf9f5;
+  --rust: #a83f1a;
+  --line: #10263425;
+}
+body .page {
+  background: var(--paper);
+}
+body header:not(.overlay),
+body:is(.pastRink, :not(:has(.story))) header.overlay {
+  border-bottom: 1px solid var(--line);
+}
+body:is(.pastRink, :not(:has(.story))) header .btn:hover,
+.schedule article .btn:hover,
+.join button[type="submit"]:hover {
+  background: #263d46;
+}
+body
+  :is(
+    .page h1,
+    .academy h2,
+    .roster h2,
+    .archive h2,
+    .finder h2,
+    .arcade h2,
+    :where(#about-faq) h2
+  )
+  em {
+  font:
+    italic 400 1.11em/0.95 Georgia,
+    serif;
+  color: var(--rust);
+  letter-spacing: -0.055em;
+}
+body :is(.archive, .arcade) h2 em {
+  color: var(--gold);
+}
+body footer,
+body .arcade {
+  --volt: var(--gold);
+}
+body footer .wrap .kicker {
+  color: var(--gold);
+}
+body footer .btn,
+body .arcade .btn {
+  background: var(--gold);
+}
+body footer .btn:hover,
+body .arcade .btn:hover {
+  background: #ffda9d;
+}
+footer .wrap {
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+}
+footer .wrap > div:last-child {
+  overflow-wrap: anywhere;
+}
+footer .wrap > div:last-child a {
+  max-width: 100%;
+}
+body .finder article {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #163542, #071821 78%);
+}
+.finder article:before {
+  content: "";
+  position: absolute;
+  top: -16%;
+  right: -25%;
+  border: 1px solid #ffbc6438;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px #ffffff05,
+    0 0 0 50px #ffffff03,
+    0 0 0 78px #ffffff03;
+  z-index: -1;
+}
+body .finder article :is(strong, .kicker) {
+  color: var(--gold);
+}
+.finder .textLink {
+  margin-top: 20px;
+}
+.finder button[aria-pressed="true"],
+.textLink:hover,
+#about-faq details[open] summary,
+.schedule strong,
+.technique strong {
+  color: var(--rust);
+}
+.finder button svg {
+  transition: transform 0.3s;
+}
+.finder button[aria-pressed="true"] svg {
+  transform: rotate(-35deg);
+}
+.finder article > div > div {
+  font-variant-numeric: tabular-nums;
+}
+.academy {
+  margin-bottom: 4vw;
+}
+.roster {
+  border-top: 1px solid var(--line);
+  padding-top: 4vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  margin-bottom: 7vw;
+}
+.roster ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.roster li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 0;
+  font-weight: 730;
+  font-size: clamp(17px, 1.45vw, 28px);
+  letter-spacing: -0.04em;
+  border-bottom: 1px solid var(--line);
+}
+.roster small {
+  color: var(--rust);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.archive {
+  background: #0b202a;
+  color: var(--paper);
+  padding-block: clamp(55px, 6vw, 110px);
+}
+.archive .wrap {
+  margin-block: 0;
+}
+.archiveTitle,
+.archive a,
+.filmList button,
+.playerFrame span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.archiveTitle {
+  justify-content: space-between;
+  margin-bottom: 3vw;
+}
+.archiveTitle h2 {
+  font-size: clamp(38px, 5vw, 94px);
+  margin: 0;
+}
+.archive a {
+  font-weight: 700;
+  font-size: 14px;
+}
+.archive a:hover,
+.archive a svg,
+.filmList button[aria-pressed="true"],
+.filmList button:hover {
+  color: var(--gold);
+}
+.screening {
+  display: grid;
+  grid-template-columns: 1.56fr 1fr;
+  gap: 5%;
+  align-items: start;
+}
+.playerFrame {
+  aspect-ratio: 16/9;
+  overflow: clip;
+  border-radius: 14px;
+  position: relative;
+  background: #07151e;
+}
+.playerFrame :is(iframe, button, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.playerFrame img {
+  object-position: 85%;
+  transition: scale 0.6s;
+}
+.playerFrame button:hover img {
+  scale: 1.035;
+}
+.playerFrame span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 50%;
+}
+.captionLink {
+  margin-top: 15px;
+  width: fit-content;
+}
+.filmList button {
+  width: 100%;
+  text-align: left;
+  padding: clamp(12px, 1.25vw, 22px) 0;
+  border-bottom: 1px solid #ffffff33;
+  font-weight: 650;
+  font-size: clamp(14px, 1.1vw, 20px);
+  transition: color 0.25s;
+}
+.filmList button:first-child {
+  border-top: 1px solid #ffffff33;
+}
+.filmList button svg {
+  color: var(--gold);
+  flex: none;
+}
+.filmList small {
+  margin-left: auto;
+  color: #bbcbd0;
+  font-weight: 500;
+}
+body .arcade {
+  min-height: 32vw;
+  background: #06183b;
+}
+.arcade img {
+  opacity: 0.86;
+}
+body .arcade .kicker {
+  color: var(--gold);
+}
+#about-faq summary svg {
+  color: var(--rust);
+}
+body .schedule .times .closed {
+  display: block;
+  color: var(--rust);
+}
+.week {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.week button {
+  border: 1px solid var(--line);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: 0.2s;
+}
+.week button:hover {
+  background: #f1e9db;
+}
+.week button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--gold);
+}
+.schedule article {
+  animation: none;
+}
+body .tile.Artistic {
+  background: #f4e5da;
+}
+body .tile.Slalom {
+  background: #deebec;
+}
+body .tile b {
+  color: var(--ink);
+}
+body .tile .kicker {
+  color: var(--rust);
+}
+body .technique .btn:not(.light),
+.join button[type="submit"] {
+  background: var(--ink);
+  color: white;
+}
+.join button[type="submit"] {
+  border-radius: 40px;
+  font-weight: 700;
+}
+.join button[type="submit"]:hover {
+  box-shadow: none;
+}
+.join :is(input, textarea):focus-visible {
+  outline: 2px solid var(--gold);
+  border-color: var(--ink);
+}
+.join #visit {
+  background: #ecf0eb;
+  border: 0;
+  scroll-margin-top: 20px;
+}
+.join #visit li > div:first-child {
+  color: var(--ink);
+  background: #ffcf8e;
+  border: 0;
+  border-radius: 50%;
+}
+.join #visit li svg {
+  color: inherit;
+}
+.join #visit a:hover {
+  color: var(--rust);
+}
+@media (max-width: 1050px) {
+  footer .wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+  .roster ul {
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  .roster li {
+    padding: 6px 0;
+  }
+  .screening {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .week {
+    gap: 6px;
+  }
+  .week button {
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 800px) {
+  .screening,
+  .roster {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .archiveTitle {
+    align-items: start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .roster {
+    padding-top: 42px;
+    margin-bottom: 55px;
+  }
+  .roster h2 {
+    margin: 0;
+  }
+  .roster li {
+    padding: 10px 0;
+    font-size: 20px;
+  }
+  .week {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .week button {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  body .arcade {
+    min-height: 55vw;
+  }
+}
+@media (max-width: 620px) {
+  footer .wrap {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 12px;
+  }
+  footer .wrap > div:is(:first-child, :last-child) {
+    grid-column: 1/-1;
+  }
+  body .arcade {
+    min-height: 490px;
+  }
+  .playerFrame span {
+    width: 50px;
+    height: 50px;
+  }
+}
