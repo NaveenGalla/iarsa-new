@@ -10,8 +10,8 @@
     word-spacing: 0.09em;
   }
 
-  /* The logo's skates roll in from off screen; don't let them widen the page. */
-  .masthead,
+  /* The footer logo's skates roll in from off screen; don't let them widen the
+     page. Never clip .masthead: Safari then hides the menu that drops below it. */
   footer {
     overflow-x: clip;
   }
