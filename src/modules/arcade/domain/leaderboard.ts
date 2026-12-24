@@ -62,17 +62,33 @@ export function computeMedal(gameId: GameId, score: number): Medal {
   return score >= bronze ? "bronze" : "none";
 }
 
+const SONG_NAMES = [
+  "First Lap", "Warm-Up Bounce", "Coach’s Call",
+  "Beach Road", "Night Market", "City Lights",
+  "Short Program", "Judges’ Choice", "Podium Finish",
+];
+
+const TWIST_NAMES = ["Vanishing Notes", "Fast Forward", "Mirror Rink", "Tough Crowd", "Fever Night"];
+
+const LEVEL_NAMES = [
+  "1-1 First Stride", "1-2 Cone Line", "1-3 Close Edge", "1-4 Two Paths", "1-5 Coach's Test",
+  "2-1 Lift Off", "2-2 Ramp Up", "2-3 Hop and Weave", "2-4 Long Air", "2-5 Beat the Sunset",
+  "3-1 Floodlights", "3-2 Rolling Cones", "3-3 Needle", "3-4 Shared Track", "3-5 Night Rival",
+  "4-1 Qualifier", "4-2 Speed Heat", "4-3 Style Heat", "4-4 Semi-final", "4-5 Medal Final",
+];
+
 /**
- * The most each mode can pay, by the start of its label. tests/arcade-limits.test.mjs works these
+ * The most each mode can pay, and the names that may follow its label. Boards show the label to
+ * everyone, so players must not be able to put their own words in it. tests/arcade-limits.test.mjs works these
  * out from the games themselves, so it fails if new content needs a higher limit. Endless has no
  * true maximum: its limit is about what 20 minutes without one mistake would score.
  */
-export const SCORE_LIMITS: { gameId: GameId; label: string; most: Record<Difficulty, number> }[] = [
-  { gameId: "0", label: "Tour: ", most: { rookie: 5100, club: 6450, national: 7950 } },
-  { gameId: "0", label: "Daily: ", most: { rookie: 5100, club: 6450, national: 7950 } },
-  { gameId: "0", label: "Choreo Memory", most: { rookie: 4500, club: 6000, national: 8100 } },
-  { gameId: "1", label: "Level ", most: { rookie: 5700, club: 5900, national: 13_800 } },
-  { gameId: "1", label: "Endless Slalom", most: { rookie: 80_000, club: 100_000, national: 120_000 } },
+export const SCORE_LIMITS: { gameId: GameId; label: string; names: string[]; most: Record<Difficulty, number> }[] = [
+  { gameId: "0", label: "Tour: ", names: SONG_NAMES, most: { rookie: 5100, club: 6450, national: 7950 } },
+  { gameId: "0", label: "Daily: ", names: TWIST_NAMES, most: { rookie: 5100, club: 6450, national: 7950 } },
+  { gameId: "0", label: "Choreo Memory", names: [""], most: { rookie: 4500, club: 6000, national: 8100 } },
+  { gameId: "1", label: "Level ", names: LEVEL_NAMES, most: { rookie: 5700, club: 5900, national: 13_800 } },
+  { gameId: "1", label: "Endless Slalom", names: [""], most: { rookie: 80_000, club: 100_000, national: 120_000 } },
 ];
 
 /** Every move in a streak pays at least this much. */
@@ -86,7 +102,9 @@ export function isPossibleRun({
   score,
   maxStreak,
 }: Pick<LeaderboardEntry, "gameId" | "modeLabel" | "difficulty" | "score" | "maxStreak">): boolean {
-  const mode = SCORE_LIMITS.find((m) => m.gameId === gameId && modeLabel.startsWith(m.label));
+  const mode = SCORE_LIMITS.find(
+    (m) => m.gameId === gameId && m.names.some((name) => modeLabel === m.label + name),
+  );
   return !!mode && score <= mode.most[difficulty] && maxStreak * LEAST_PER_MOVE <= score;
 }
 
@@ -190,7 +208,7 @@ export function parseScore(raw: unknown, now = Date.now()): LeaderboardEntry | n
     !isGameId(gameId) ||
     typeof score !== "number" || !Number.isSafeInteger(score) || score < 1 ||
     typeof maxStreak !== "number" || !Number.isSafeInteger(maxStreak) || maxStreak < 0 ||
-    typeof modeLabel !== "string" || modeLabel.trim().length === 0 || modeLabel.length > 80 ||
+    typeof modeLabel !== "string" ||
     !isDifficulty(difficulty) ||
     !isPossibleRun({ gameId, modeLabel, difficulty, score, maxStreak }) ||
     Number.isNaN(playedAt) || monthKey(playedAt) < FIRST_MONTH
@@ -205,7 +223,7 @@ export function parseScore(raw: unknown, now = Date.now()): LeaderboardEntry | n
     score,
     medal: computeMedal(gameId, score),
     difficulty,
-    modeLabel: modeLabel.trim(),
+    modeLabel,
     maxStreak,
     createdAt: new Date(playedAt).toISOString(),
     source: "global",

@@ -184,6 +184,8 @@ test("impossible runs are left out while the rest of the save goes through", asy
     run(-1),
     run(6451),
     run(500, { modeLabel: "Made Up Mode" }),
+    run(500, { modeLabel: "Tour: Rude Word" }),
+    run(500, { modeLabel: "Choreo Memory Rude Word" }),
     run(500, { gameId: "1", modeLabel: "Tour: Beach Road" }),
     run(500, { maxStreak: 400 }),
     run(100_001, { gameId: "1" }),

@@ -48,3 +48,10 @@ test("no slalom level can beat its limit", () => {
     assert.ok(most * (c.bonus ?? 1) <= limits("Level")[WORLDS[level.world - 1]], `${level.id}: ${most}`);
   }
 });
+
+test("the server knows every song, twist and level by name", () => {
+  const names = (label) => SCORE_LIMITS.find((mode) => mode.label.startsWith(label)).names;
+  assert.deepEqual(names("Tour"), SONGS.map((song) => song.name));
+  assert.deepEqual(names("Daily"), TWISTS.map((twist) => twist.name));
+  assert.deepEqual(names("Level"), LEVELS.map((level) => `${level.id} ${level.name}`));
+});

@@ -30,7 +30,7 @@ The arcade writes to browser storage first and works without the API. With `NEXT
 - **Boards.** `GET /api/arcade/leaderboard` accepts `game`, `difficulty` and `period` (`all` or `month`) and returns the top 40 players with their best run per game. D1 keeps one best run per player, game, difficulty and month. Months follow Indian time.
 - **Rate limits.** `wrangler.toml` limits all requests, recovery code attempts and new players per network, and saves per player. The limits curb abuse; the 100 random bits in a code are what make guessing impractical. The browser keeps unsaved progress and retries after a minute.
 
-- **Score limits.** The Worker works out medals itself and leaves out runs the games could not produce, using `SCORE_LIMITS` in the arcade domain. A new mode needs an entry there before its scores can be shared. `tests/arcade-limits.test.mjs` checks the limits against the songs and levels.
+- **Score limits.** The Worker works out medals itself and leaves out runs the games could not produce, using `SCORE_LIMITS` in the arcade domain. A new mode, song, twist or level needs an entry there before its scores can be shared. `tests/arcade-limits.test.mjs` checks the limits against the songs and levels.
 - **Moderation.** `/api/arcade/moderation` lists players and sets each one to shown, nameless or hidden. It needs the `ARCADE_ADMIN_KEY` secret and is off without it. The page at `/games/moderate` is not linked or indexed.
 
 Scores are reported by the browser, so a believable fake can still get through. The boards suit friendly play and not prizes. Scores in the older `arcade_scores` table have no player and are not ranked.
