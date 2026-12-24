@@ -1,0 +1,456 @@
+/* Song map. Cards and stars come from slalom.css. */
+.rxHero {
+  background: linear-gradient(120deg, #ffc9d0, #ffe2a6 75%);
+}
+.lvHero.rxDaily {
+  background: linear-gradient(120deg, #d9d2ff, #ffd3c2 80%);
+}
+.lvHero.rxDaily h2 {
+  font-size: clamp(26px, 3.6vw, 40px);
+}
+.rxStreak {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 750;
+}
+.rxDaily .rxStreak {
+  margin-left: 10px;
+}
+.rxStreak svg {
+  color: #e2562b;
+  fill: currentColor;
+}
+.rxHeart,
+.lvStars .rxHeart {
+  color: #f43f5e;
+  fill: currentColor;
+}
+.lvWorld.rxVenue1 {
+  --tint: #c22b4b;
+}
+.lvWorld.rxVenue2 {
+  --tint: #a65a00;
+}
+.lvWorld.rxVenue3 {
+  --tint: #5a45b5;
+}
+.lvWorld .rxSongs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* On stage */
+.rxStage .arcadeCanvasWrap {
+  background: #071d22;
+}
+.rxCanvas {
+  /* Pinned, or its old shape would hold the frame open when a phone is turned. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.rxHud {
+  --fever-bottom: 27%;
+  --fever-size: 92px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: #fff;
+}
+.rxProgress {
+  padding-top: env(safe-area-inset-top);
+  background: #04141499;
+}
+.rxProgress i {
+  display: block;
+  height: 5px;
+  background: #ffc93c;
+  transform-origin: left;
+}
+.rxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 66px 0 12px;
+}
+.rxRow > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: #041414d9;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rxScore b {
+  min-width: 3.1ch;
+  font: 400 25px/1 var(--display);
+  letter-spacing: 0.02em;
+}
+.rxScore em {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-style: normal;
+  color: #2a1a00;
+  background: #ffc93c;
+}
+.rxCrowd {
+  flex: 0 1 250px;
+  --mood: #5be3b4;
+}
+.rxCrowd.low {
+  --mood: #ff6b5e;
+}
+.rxCrowd.high {
+  --mood: #ffc93c;
+}
+.rxCrowd svg {
+  flex: none;
+  color: var(--mood);
+}
+.rxCrowd > i {
+  flex: 1;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #ffffff2e;
+}
+.rxCrowd i i {
+  display: block;
+  height: 100%;
+  background: var(--mood);
+  transform-origin: left;
+  transition: transform 0.12s linear;
+}
+.rxHearts {
+  gap: 4px;
+  color: #ffffff60;
+}
+.rxGoal {
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: 15px;
+}
+.rxGoal svg {
+  color: #ffc93c;
+}
+.rxGoal small {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.rxBanner,
+.rxCoach {
+  position: absolute;
+  top: calc(68px + env(safe-area-inset-top));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  translate: -50% 0;
+  text-align: center;
+}
+.rxBanner {
+  top: 34%;
+  padding: 9px 20px;
+  border-radius: 99px;
+  font-size: clamp(15px, 2.1vw, 20px);
+  font-weight: 850;
+  color: #06302b;
+  background: #fffaf0f2;
+  animation: rxBanner 2.6s ease-out forwards;
+}
+.rxBanner.hot {
+  padding: 0;
+  background: none;
+  font: 400 clamp(28px, 5vw, 50px) / 1.1 var(--display);
+  text-transform: uppercase;
+  color: #ffd34d;
+  text-shadow: 0 3px 0 #041414, 0 0 18px #041414;
+  animation-duration: 1.5s;
+}
+@keyframes rxBanner {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  9% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  15%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.rxCoach {
+  display: grid;
+  gap: 8px;
+  padding: 11px 16px 13px;
+  border-radius: 20px;
+  background: #041414e0;
+  border: 2px solid #ffffff40;
+}
+.rxCoach.turn {
+  border-color: #ffc93c;
+}
+.rxCoach strong {
+  font-size: 15px;
+}
+.rxCoach.turn strong {
+  color: #ffc93c;
+}
+.rxCoach span {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.rxCoach i {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 850;
+  color: #1b1220;
+  background: #ffffff24;
+}
+.rxCoach.long span {
+  gap: 4px;
+}
+.rxCoach.long i {
+  min-width: 29px;
+  padding: 0;
+}
+.rxCoach i.hidden {
+  color: #fff;
+}
+.rxCoach i.shown,
+.rxCoach i.right {
+  animation: rxPop 0.2s ease-out;
+}
+.rxCoach i.wrong {
+  opacity: 0.55;
+}
+@keyframes rxFade {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rxPop {
+  from {
+    transform: scale(1.35);
+  }
+}
+
+.rxJudges {
+  position: absolute;
+  /* Rinkside, clear of the coach panel above and the Fever button below. */
+  bottom: calc(var(--fever-bottom) + var(--fever-size) + 14px);
+  right: max(14px, calc(50% - 480px));
+  display: flex;
+  gap: 6px;
+  animation: rxBanner 3.4s ease-out forwards;
+}
+.rxFinalMarks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.rxFinalMarks span {
+  margin-right: 4px;
+}
+.rxJudges b,
+.rxFinalMarks b {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 46px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font: 400 25px/1 var(--display);
+  color: #0b1c3f;
+  background: #fff;
+  box-shadow: 0 4px 0 #b9cbe8;
+}
+.rxJudges .high,
+.rxFinalMarks .high {
+  background: #ffd34d;
+  box-shadow: 0 4px 0 #c08a00;
+}
+
+.rxFever {
+  position: absolute;
+  right: max(14px, calc(50% - 480px));
+  bottom: var(--fever-bottom);
+  width: var(--fever-size);
+  height: var(--fever-size);
+  padding: 7px;
+  border-radius: 50%;
+  color: #fff;
+  background: conic-gradient(#ffc93c calc(var(--fill) * 1turn), #ffffff2e 0);
+  touch-action: none;
+}
+.rxFever span {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 850;
+  background: #041d1b;
+}
+.rxFever small {
+  font-size: 12px;
+}
+.rxFever.ready {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #2a1a00;
+  animation: rxReady 0.5s ease-in-out infinite alternate;
+}
+.rxFever.ready span,
+.rxFever.on span {
+  color: #2a1a00;
+  background: #ffc93c;
+}
+@keyframes rxReady {
+  to {
+    transform: scale(1.12);
+    box-shadow: 0 0 34px #ffc93cb0;
+  }
+}
+.rxCount {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font: 400 min(38vw, 220px) / 1 var(--display);
+  color: #ffd34d;
+  text-shadow: 0 6px 0 #041414;
+  animation: rxPop 0.25s ease-out;
+}
+
+.rxResult .lvGoals li {
+  animation: rxStar 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+@keyframes rxStar {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.rxReached {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #ffffff24;
+}
+.rxReached i {
+  display: block;
+  height: 100%;
+  background: #ffc93c;
+}
+
+@media (max-width: 860px) {
+  .lvWorld .rxSongs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .rxGoal small {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .rxRow {
+    gap: 5px;
+    padding: 8px 58px 0 8px;
+  }
+  .rxRow > span {
+    min-height: 38px;
+    padding: 4px 11px;
+  }
+  .rxGoal {
+    font-size: 13px;
+  }
+  .rxHud {
+    --fever-bottom: 34%;
+    --fever-size: 74px;
+  }
+  .rxFever {
+    right: 8px;
+    padding: 5px;
+  }
+  .rxFever small {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .rxCoach {
+    padding: 9px 10px 11px;
+  }
+  .rxCoach span {
+    gap: 4px;
+  }
+  .rxCoach i {
+    min-width: 42px;
+    padding: 0 3px;
+    font-size: 12.5px;
+  }
+  .rxCoach.long i {
+    min-width: 25px;
+  }
+  .rxJudges {
+    right: 8px;
+    gap: 4px;
+  }
+  .rxJudges b {
+    min-width: 44px;
+    height: 36px;
+    font-size: 19px;
+  }
+}
+@media (max-height: 480px) {
+  .rxHud {
+    --fever-bottom: 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rxBanner,
+  .rxJudges {
+    animation: rxFade 3s linear forwards !important;
+  }
+  .rxCoach i,
+  .rxFever,
+  .rxCount,
+  .rxResult .lvGoals li {
+    animation: none !important;
+  }
+}

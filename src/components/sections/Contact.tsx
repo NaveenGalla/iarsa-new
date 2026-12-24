@@ -1,151 +1,168 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { Suspense, useState, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { AtSign, MapPin, MessageCircle, Phone, Mail, Clock } from "lucide-react";
+import Link from "next/link";
+import { PROGRAMS } from "@/data/programs";
 import { SITE } from "@/data/site";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { GENERAL_ENQUIRY, telLink, whatsappLink } from "@/shared/contact";
 
-export function Contact() {
-  const searchParams = useSearchParams();
+const CLASSES = [...PROGRAMS.map((program) => program.title), "Slalom"];
+
+const defaultMessage = (program: string) =>
+  program
+    ? `Could you share availability and enrolment details for ${program}?`
+    : "";
+
+function EnquiryForm({ selected }: { selected: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [program, setProgram] = useState(() => searchParams.get("program") ?? "");
-  const [message, setMessage] = useState("");
+  const [program, setProgram] = useState(selected);
+  // Until the visitor writes their own message, it follows the chosen class.
+  const [written, setWritten] = useState<string | null>(null);
+  const message = written ?? defaultMessage(program);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const programLine = program ? `\nProgram interest: ${program}` : "";
-    const text = encodeURIComponent(
-      `Hi! I'm ${name} (${phone}).${programLine}\n\n${message}`
+    window.open(
+      whatsappLink(`Hi! I'm ${name} (${phone}).${programLine}\n\n${message}`),
+      "_blank",
     );
-    window.open(`https://wa.me/${SITE.whatsapp}?text=${text}`, "_blank");
   };
 
-  const inputClass =
-    "w-full bg-[#161616] border border-white/[0.10] text-white placeholder-white/25 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#006fe6]/60 transition-colors";
-
   return (
-    <section className="bg-[#030303] px-[5%] py-20 md:py-28">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-        <AnimatedSection direction="left">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Send a Message</h2>
-          <p className="text-white/45 text-sm mb-8 leading-relaxed">
-            Fill in the form — we&apos;ll open WhatsApp with your message pre-filled so you can send it directly.
-          </p>
+    <form onSubmit={handleSubmit}>
+      <label>
+        Parent or guardian name
+        <input
+          autoComplete="name"
+          required
+          id="contact-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Your name"
+        />
+      </label>
+      <label>
+        Phone number
+        <input
+          autoComplete="tel"
+          type="tel"
+          id="contact-phone"
+          required
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="+91"
+        />
+      </label>
+      <label>
+        Program interest
+        <select
+          id="contact-program"
+          value={program}
+          onChange={(e) => setProgram(e.target.value)}
+        >
+          <option value="">Not sure yet</option>
+          {CLASSES.map((title) => (
+            <option key={title}>{title}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Message
+        <textarea
+          id="contact-message"
+          rows={3}
+          required
+          value={message}
+          onChange={(e) => setWritten(e.target.value)}
+          placeholder="Which sessions have space this week?"
+        />
+      </label>
+      <button type="submit" className="btn">
+        Open WhatsApp ↗
+      </button>
+    </form>
+  );
+}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="contact-name" className="text-white/50 text-xs uppercase tracking-widest block mb-2">
-                Your Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Priya Reddy"
-                className={inputClass}
-              />
-            </div>
+function PrefilledEnquiryForm() {
+  const requested = useSearchParams().get("program") ?? "";
+  return (
+    <EnquiryForm selected={CLASSES.includes(requested) ? requested : ""} />
+  );
+}
 
-            <div>
-              <label htmlFor="contact-phone" className="text-white/50 text-xs uppercase tracking-widest block mb-2">
-                Phone Number
-              </label>
-              <input
-                id="contact-phone"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98765 43210"
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="contact-program" className="text-white/50 text-xs uppercase tracking-widest block mb-2">
-                Program Interest
-              </label>
-              <input
-                id="contact-program"
-                type="text"
-                value={program}
-                onChange={(e) => setProgram(e.target.value)}
-                placeholder="e.g. Beginners, Juniors Artistic, Senior Artistic"
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="contact-message" className="text-white/50 text-xs uppercase tracking-widest block mb-2">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                rows={4}
-                placeholder="I'd like to know more about the beginner program for my 7-year-old..."
-                className={`${inputClass} resize-none`}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-[#006fe6] hover:bg-[#0059c2] text-white py-3.5 rounded-xl text-[15px] font-medium transition-all hover:shadow-[0_8px_24px_rgba(0,111,230,0.38)]"
-            >
-              Send via WhatsApp →
-            </button>
-          </form>
-        </AnimatedSection>
-
-        <AnimatedSection direction="right" delay={0.15}>
-          <div className="bg-[#161616] border border-white/[0.08] rounded-2xl p-8 h-full">
-            <h3 className="text-white font-bold text-lg mb-7">Visit Us</h3>
-
-            <ul className="space-y-6 mb-8">
-              {[
-                { icon: MapPin, label: "Address", value: SITE.address },
-                { icon: Phone, label: "Phone", value: `${SITE.phone}\n${SITE.phone2}` },
-                { icon: Mail, label: "Email", value: SITE.email },
-                {
-                  icon: Clock,
-                  label: "Hours",
-                  value:
-                    "Beginners: Tue/Wed/Fri/Sat/Sun 5–6:30 AM & 5–6:30 PM\nJuniors: Weekdays 4–5:30 PM · Weekends 5–8:30 AM & 4–5:30 PM\nSenior: Weekdays 6–8:30 PM · Weekends 5–8:30 AM & 6–8:30 PM",
-                },
-              ].map(({ icon: Icon, label, value }) => (
-                <li key={label} className="flex gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-[#006fe6]/10 border border-[#006fe6]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-4 h-4 text-[#006fe6]" />
-                  </div>
-                  <div>
-                    <div className="text-white/35 text-[10px] uppercase tracking-widest mb-1">{label}</div>
-                    <div className="text-white/70 text-sm leading-relaxed whitespace-pre-line">{value}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="rounded-xl overflow-hidden border border-white/[0.08] aspect-video">
-              <iframe
-                src={SITE.mapEmbed}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="IARSA location map"
-              />
-            </div>
-          </div>
-        </AnimatedSection>
+export function Contact() {
+  return (
+    <section className="join wrap">
+      <div className="enquire">
+        <span className="kicker">
+          <i />
+          Enrolment &amp; enquiries
+        </span>
+        <h1>Join IARSA.</h1>
+        <p>
+          Choose a class and tell us about your skating experience. You can
+          review the message in WhatsApp before sending.
+        </p>
+        <div className="quickContact">
+          <a
+            className="btn"
+            href={whatsappLink(GENERAL_ENQUIRY)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle aria-hidden="true" /> WhatsApp
+          </a>
+          <a className="btn" href={telLink(SITE.phone)}>
+            <Phone aria-hidden="true" /> Call
+          </a>
+          <span>or fill in the form</span>
+        </div>
+        {/* The blank form is in the static HTML; the URL is only known in the browser. */}
+        <Suspense fallback={<EnquiryForm selected="" />}>
+          <PrefilledEnquiryForm />
+        </Suspense>
       </div>
+      <aside id="visit">
+        <iframe
+          src={SITE.mapEmbed}
+          title="IARSA location map"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+        <div>
+          <h2>Visit the rink.</h2>
+          <a
+            href={SITE.mapLink}
+          >
+            <MapPin />
+            {SITE.address} ↗
+          </a>
+          <Link href="/programs">
+            <Clock />
+            Weekly schedule ↗
+          </Link>
+          {[SITE.phone, SITE.phone2].map((num) => (
+            <a key={num} href={telLink(num)}>
+              <Phone />
+              {num}
+            </a>
+          ))}
+          <a href={"mailto:" + SITE.email}>
+            <Mail />
+            {SITE.email}
+          </a>
+          <a href={SITE.instagram}>
+            <AtSign />
+            Instagram ↗
+          </a>
+        </div>
+      </aside>
     </section>
   );
 }

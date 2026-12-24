@@ -1,37 +1,36 @@
-export type FaqItem = {
-  question: string;
-  answer: string;
-};
-
+import { SITE } from "./site";
+export type FaqItem = { question: string; answer: string };
 export const FAQ: FaqItem[] = [
   {
-    question: "What programs does IARSA offer?",
+    question: "Can I start without skating experience?",
     answer:
-      "We offer three programs: Beginners (all ages), Juniors Artistic, and Senior Artistic. Each is designed to take students from foundational skills through to competition-ready performance.",
+      "Yes. Beginners of all ages can learn to balance, turn and stop. Choose a morning or evening session and check availability with the academy.",
   },
   {
-    question: "What are the class timings?",
+    question: "Which days can beginners skate?",
     answer:
-      "Beginners: Tue, Wed, Fri, Sat & Sun — 5:00–6:30 AM or 5:00–6:30 PM (Mon & Thu are holidays).\nJuniors Artistic: Weekdays 4:00–5:30 PM; Weekends 5:00–8:30 AM & 4:00–5:30 PM.\nSenior Artistic: Weekdays 6:00–8:30 PM; Weekends 5:00–8:30 AM & 6:00–8:30 PM.",
+      "Tuesday, Wednesday, Friday, Saturday and Sunday. Sessions run from 5 to 6:30 in the morning and again in the evening. There’s no beginner class on Monday or Thursday.",
   },
   {
-    question: "Where are classes held?",
+    question: "How do artistic and slalom differ?",
     answer:
-      "All classes are held at Shivaji Park, MVP Colony, Visakhapatnam, Andhra Pradesh. The rink was designed by a renowned architect and provides a proper skating surface.",
+      "Artistic skaters build routines to music with steps, spins and spirals. Slalom skaters weave between cones on inline skates. Contact the academy for slalom times.",
+  },
+  { question: "Where is the rink?", answer: SITE.address + "." },
+  {
+    question: "Can students compete?",
+    answer:
+      "Yes. IARSA skaters have competed at district, state, national and international events. Ask the team about preparing a routine for competition.",
   },
   {
-    question: "Are the instructors certified?",
+    question: "How do I check availability?",
     answer:
-      "Yes. All our instructors are certified professionals who are passionate about skating and teaching. The academy was founded by S. Lakshman Rao, the All India National Roller Skating Champion (2005).",
-  },
-  {
-    question: "Are there competition opportunities?",
-    answer:
-      "Absolutely. IARSA students compete at District, State, National, and International levels. Our students have won Gold, Silver and Bronze medals and certificates across all competition tiers.",
-  },
-  {
-    question: "How do I get in touch?",
-    answer:
-      "Call or WhatsApp us: Simhadri at +91 99596 46165 or Srinivas at +91 97049 94994. You can also email us at iarsaskatingacademy@gmail.com or fill in the contact form on this site.",
+      "WhatsApp or call " +
+      SITE.phone +
+      ", call " +
+      SITE.phone2 +
+      ", or email " +
+      SITE.email +
+      ". Include your preferred session and skating experience.",
   },
 ];

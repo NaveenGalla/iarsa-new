@@ -1,0 +1,1231 @@
+:root {
+  --space: clamp(64px, 7vw, 130px);
+}
+.page,
+.paths,
+.archive,
+#about-faq,
+.skills {
+  padding-block: var(--space);
+}
+.page {
+  padding-top: clamp(40px, 4vw, 84px);
+  min-height: 70svh;
+}
+.center {
+  text-align: center;
+}
+.lineTitle,
+.archiveTitle,
+.gameTitle,
+.roster,
+.more a,
+.screening a,
+.filmList button,
+.finder button,
+summary,
+.gamePoster b,
+.sportPoster b,
+.arcadeStrip .wrap,
+.footHeadline a,
+.join aside a,
+.week,
+footer a {
+  display: flex;
+  align-items: center;
+}
+.lineTitle,
+.archiveTitle,
+.gameTitle,
+.roster,
+.more a,
+summary,
+.footHeadline a {
+  justify-content: space-between;
+}
+.lineTitle,
+.archiveTitle,
+.gameTitle {
+  align-items: end;
+  gap: 20px;
+  margin-bottom: clamp(25px, 3vw, 60px);
+}
+.gameTitle {
+  flex-direction: row-reverse;
+}
+.duo,
+.skills,
+.academy,
+.finder,
+.join,
+.screening {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2vw;
+}
+.sportPoster,
+.gamePoster {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 6%;
+  min-height: clamp(345px, 35vw, 680px);
+}
+.sportPoster {
+  background: var(--ink);
+  color: white;
+}
+.sportPoster img,
+.sportPoster:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 81% center;
+  z-index: -2;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.sportPoster:after {
+  content: "";
+  background: linear-gradient(#0005, transparent 30%, transparent 50%, #000c);
+  z-index: -1;
+}
+.sportPoster:hover img {
+  transform: scale(1.06);
+}
+.sportPoster h3,
+.gamePoster h3 {
+  font-size: clamp(38px, 4.2vw, 76px);
+}
+.sportPoster b,
+.gamePoster b {
+  position: absolute;
+  bottom: 7%;
+  right: 6%;
+  width: clamp(42px, 4vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  justify-content: center;
+  transition: 0.3s;
+}
+.sportPoster:hover b,
+.gamePoster:hover b {
+  background: var(--red);
+  transform: rotate(12deg);
+}
+.finder,
+.academy,
+.skills,
+.join {
+  gap: 7%;
+  align-items: center;
+}
+.finder {
+  padding: clamp(28px, 4vw, 75px);
+  margin-bottom: var(--space);
+  background: var(--wash-strong);
+  border-radius: 22px;
+}
+.finder button {
+  width: 100%;
+  padding: 17px 0;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 1.6vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.finder button small,
+.moveRows small {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.finder button svg {
+  margin-left: auto;
+  opacity: 0.35;
+  transition: 0.3s;
+}
+.finder button:is(:hover, [aria-pressed="true"]) svg {
+  opacity: 1;
+  transform: rotate(-35deg);
+  color: var(--red);
+}
+.finder h2,
+.academy h2,
+.skills h2 {
+  margin-bottom: 25px;
+}
+.finder .textLink {
+  margin-top: 24px;
+}
+.finder article {
+  background: var(--ink);
+  color: white;
+  padding: clamp(28px, 3.4vw, 65px);
+  border-radius: 16px;
+  align-self: stretch;
+  align-content: center;
+}
+.finder article > div,
+.times,
+.moveRows details[open] p,
+details[open] p {
+  animation: enter 0.4s;
+}
+.finder article .kicker,
+.archive em,
+footer .kicker {
+  color: #ff795d;
+}
+.finder article strong {
+  display: block;
+  margin: 26px 0 8px;
+}
+.finder article p {
+  color: #deded9;
+  margin-top: 12px;
+}
+.finder article .btn,
+footer .btn {
+  background: var(--paper);
+  color: var(--ink);
+  margin-top: 32px;
+}
+.finder article .btn:hover,
+footer .btn:hover {
+  background: var(--red);
+}
+.academy {
+  margin-block: var(--space);
+}
+.academy img,
+.skills img {
+  width: 100%;
+  height: clamp(410px, 35vw, 700px);
+  object-fit: cover;
+  object-position: 88% center;
+  border-radius: 18px;
+}
+.academy p,
+.skills p,
+.enquire > p,
+.sessions p {
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+.academy .textLink {
+  margin-top: 12px;
+}
+.roster {
+  border-top: 1px solid var(--line);
+  padding: 4vw 0 var(--space);
+  gap: 32px;
+}
+.roster ul {
+  width: 57%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 34px;
+}
+.roster li {
+  font-size: clamp(18px, 1.75vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.roster small {
+  margin-right: 14px;
+  color: #c32a0a;
+}
+.archive {
+  background: var(--ink);
+  color: white;
+}
+.archive a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.archive a:hover,
+.filmList button:is(:hover, [aria-pressed="true"]) {
+  color: var(--red);
+}
+.screening {
+  grid-template-columns: 1.6fr 1fr;
+  gap: 5%;
+}
+.playerFrame {
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+  border-radius: 16px;
+  position: relative;
+  margin-bottom: 12px;
+}
+.playerFrame button,
+.playerFrame img,
+.playerFrame iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76%;
+}
+.playerFrame span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 22px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.filmList button {
+  width: 100%;
+  gap: 12px;
+  padding: clamp(11px, 1.28vw, 26px) 0;
+  text-align: left;
+  border-top: 1px solid #ffffff45;
+}
+.filmList button svg {
+  color: var(--red);
+  flex: none;
+}
+.filmList small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.arcadeStrip {
+  display: block;
+  background: var(--red);
+}
+.arcadeStrip .wrap {
+  gap: 2vw;
+  padding-block: clamp(30px, 4vw, 80px);
+}
+.arcadeStrip svg {
+  width: clamp(36px, 5vw, 96px);
+  height: auto;
+  transition: 0.3s;
+}
+.arcadeStrip span {
+  margin-left: auto;
+  font-weight: 800;
+}
+.arcadeStrip:hover svg:last-child {
+  transform: rotate(-35deg);
+}
+#about-faq .textLink {
+  margin-top: 30px;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+summary {
+  list-style: none;
+  gap: 16px;
+  cursor: pointer;
+  padding: 22px 0;
+  font-size: clamp(17px, 1.34vw, 25px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  flex: none;
+  transition: 0.25s;
+}
+details[open] svg {
+  transform: rotate(45deg);
+  color: var(--red);
+}
+details p {
+  padding: 0 0 20px;
+  color: var(--muted);
+}
+footer {
+  background: var(--ink);
+  color: white;
+  padding-bottom: var(--space);
+}
+footer a {
+  gap: 8px;
+}
+footer a:hover {
+  color: #ff7355;
+}
+.footHeadline {
+  padding: 4vw 0;
+  border-bottom: 1px solid #fff4;
+  margin-bottom: 5vw;
+  font-size: clamp(45px, 10vw, 185px);
+}
+.footHeadline svg {
+  width: 1em;
+  height: 1em;
+  color: var(--red);
+}
+footer .wrap:last-child {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr auto;
+  gap: 4vw;
+  font-size: 14px;
+}
+footer .wrap:last-child > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 11px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+footer .brand {
+  margin-bottom: 10px;
+}
+footer .kicker {
+  margin: 0 0 10px;
+}
+footer p {
+  max-width: 31ch;
+}
+footer .btn {
+  margin-top: 5px;
+  padding: 12px 21px;
+}
+.skills {
+  border-top: 1px solid var(--line);
+}
+.skills img {
+  object-position: center;
+}
+.moveRows {
+  margin: 30px 0;
+}
+.moveRows summary {
+  justify-content: flex-start;
+  font-size: 22px;
+}
+.moveRows summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.moveRows details[open] summary:after {
+  content: "−";
+}
+.moveRows small {
+  color: var(--accent);
+}
+.moveRows details p {
+  margin: 0;
+}
+.more {
+  margin-bottom: var(--space);
+}
+.more a {
+  gap: 14px;
+  background: var(--wash-strong);
+  border-radius: 15px;
+  padding: 30px;
+  font-size: clamp(18px, 2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.more svg:last-child {
+  margin-left: auto;
+}
+.more a:hover {
+  background: var(--red);
+}
+.week {
+  gap: 6px;
+  padding: 7px;
+  border-radius: 50px;
+  background: var(--wash-strong);
+  margin-bottom: 26px;
+}
+.week button {
+  flex: 1;
+  white-space: nowrap;
+  border-radius: 50px;
+  padding: 14px 5px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.week button:hover {
+  background: #ffffffa1;
+}
+.week button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+  margin-bottom: 35px;
+}
+.sessions article {
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 0 0 28px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+}
+.sessions article > div {
+  padding: 0 7%;
+}
+.sessions img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  object-position: 78%;
+}
+.sessions h2 {
+  font-size: clamp(26px, 2.75vw, 58px);
+  margin: 10px 0 15px;
+}
+.sessions strong,
+.join label {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+.sessions p,
+.times {
+  font-size: 15px;
+  margin: 0;
+}
+.times {
+  margin-top: auto;
+}
+.times b {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 8px;
+}
+.times span {
+  font-weight: 750;
+  margin-right: 10px;
+}
+.closed {
+  color: #bf350a;
+}
+.sessions .btn {
+  margin-inline: 7%;
+  align-self: start;
+  padding: 11px 20px;
+}
+.join {
+  align-items: start;
+}
+.join h1 {
+  margin-bottom: 25px;
+}
+.join form {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.join label:nth-of-type(n + 3),
+.join button {
+  grid-column: 1/-1;
+}
+.join :is(input, select, textarea) {
+  display: block;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+.join aside {
+  background: var(--ink);
+  color: white;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.join aside > div {
+  padding: 7%;
+}
+.join aside h2 {
+  font-size: clamp(32px, 3vw, 60px);
+  margin-bottom: 24px;
+}
+.join aside a {
+  gap: 15px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.join aside a:hover {
+  color: var(--red);
+}
+.join aside svg {
+  width: 18px;
+  flex: none;
+  color: var(--red);
+}
+.join iframe {
+  width: 100%;
+  aspect-ratio: 1.85;
+  border: 0;
+}
+.gamePoster,
+.stage.Artistic {
+  background: var(--wash-strong);
+}
+.gamePoster:nth-child(2),
+.stage.Slalom {
+  background: color-mix(in srgb, var(--paper) 73%, var(--accent));
+}
+.gamePoster img {
+  position: absolute;
+  inset: 9% 0 auto;
+  margin: auto;
+  height: 56%;
+  width: auto;
+  transition: 0.45s;
+}
+.gamePoster:hover img {
+  transform: rotate(9deg) scale(1.05);
+}
+.gamePoster p {
+  margin-top: 10px;
+  max-width: 80%;
+}
+.gamePoster b {
+  background: var(--ink);
+  color: white;
+}
+@media (max-width: 1050px) {
+  footer .wrap:last-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sessions {
+    gap: 12px;
+  }
+  .sessions article > div {
+    padding: 0 5%;
+  }
+  .join,
+  .academy,
+  .skills {
+    gap: 4%;
+  }
+  .gamePoster img {
+    height: 47%;
+  }
+}
+@media (max-width: 820px) {
+  .duo,
+  .skills,
+  .academy,
+  .finder,
+  .join,
+  .screening,
+  .sessions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .lineTitle,
+  .archiveTitle,
+  .gameTitle,
+  .roster {
+    align-items: start;
+    flex-direction: column;
+  }
+  .roster ul {
+    width: 100%;
+  }
+  .roster {
+    padding-top: 35px;
+  }
+  .academy img,
+  .skills img {
+    height: auto;
+    aspect-ratio: 1.32;
+  }
+  .academy img {
+    object-position: 86%;
+  }
+  .sessions img {
+    aspect-ratio: 2.6;
+  }
+  .sessions h2 {
+    font-size: 34px;
+  }
+  .gameTitle {
+    gap: 0;
+  }
+  .week {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 22px;
+  }
+  .week button {
+    font-size: 12px;
+  }
+  .arcadeStrip span {
+    display: none;
+  }
+  .arcadeStrip h2 {
+    font-size: clamp(26px, 6.8vw, 42px);
+  }
+  .arcadeStrip svg:last-child {
+    margin-left: auto;
+  }
+  .arcadeStrip .wrap {
+    gap: 16px;
+  }
+  .gamePoster,
+  .sportPoster {
+    min-height: clamp(340px, 76vw, 480px);
+  }
+  .gamePoster img {
+    top: 13%;
+  }
+}
+@media (max-width: 580px) {
+  footer .wrap:last-child {
+    gap: 32px 12px;
+  }
+  footer .wrap:last-child > div:is(:first-child, :last-child) {
+    grid-column: 1/-1;
+  }
+  .footHeadline {
+    padding: 36px 0;
+    margin-bottom: 36px;
+  }
+  .roster ul,
+  .join form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roster ul {
+    gap: 0;
+  }
+  .join aside a {
+    font-size: 14px;
+  }
+  .finder {
+    padding: 26px 16px;
+  }
+  .finder article {
+    padding: 25px 18px;
+  }
+  .finder article .btn {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .gamePoster h3 {
+    font-size: 32px;
+  }
+  .gamePoster p {
+    font-size: 14px;
+  }
+}
+.opening + .finder {
+  margin-top: var(--space);
+}
+
+/* Lifetime Proof Strip (Banner #1) */
+.proofStrip {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.proofStripInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(22px, 2.6vw, 36px);
+  flex-wrap: wrap;
+}
+
+.proofStripStats {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 44px);
+  flex-wrap: wrap;
+}
+
+.proofStatPrimary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.proofStatPrimary strong {
+  font: 400 clamp(40px, 4.2vw, 64px)/0.92 var(--display);
+  color: var(--red);
+  letter-spacing: -0.02em;
+}
+
+.proofStatPrimary span {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.proofStatPrimary small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.proofStatDivider {
+  width: 1px;
+  height: 42px;
+  background: #ffffff26;
+}
+
+.proofStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.proofStat strong {
+  font: 400 clamp(26px, 2.6vw, 40px)/0.95 var(--display);
+  color: #fff;
+}
+
+.proofStat span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.proofStripCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 850;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.proofStripCta:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* 64th Nationals 2026 Spotlight Card */
+.nationalsSpotWrap {
+  margin-bottom: var(--space);
+}
+
+.nationalsSpot {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: clamp(26px, 3.6vw, 52px);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 3.6vw, 52px);
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--red) 22%, transparent);
+  box-shadow: 0 24px 54px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.nationalsKicker {
+  color: var(--red);
+  margin-bottom: 14px;
+}
+
+.nationalsSpotMain h2 {
+  color: #fff;
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1.04;
+  margin-bottom: 16px;
+}
+
+.nationalsSpotMain h2 em {
+  color: var(--red);
+}
+
+.nationalsSummary {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.58;
+  color: #dbe4e0;
+  max-width: 48ch;
+  margin-bottom: 20px;
+}
+
+.nationalsCreditsInline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 0 22px;
+  border-top: 1px solid #ffffff1c;
+}
+
+.nationalsCreditsInline strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 850;
+  color: #fff;
+}
+
+.nationalsCreditsInline span {
+  display: block;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.nationalsResultPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 850;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.nationalsSpotActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nationalsSpotActions .btn {
+  background: var(--red);
+  color: var(--ink);
+}
+
+.nationalsSpotActions .btn:hover {
+  background: #fff;
+}
+
+.nationalsSecondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #e2e8f0;
+  border-bottom: 1px solid #ffffff44;
+  padding-bottom: 4px;
+}
+
+.nationalsSecondaryLink:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Stacked Editorial Trophy Scoreboard */
+.nationalsBoard {
+  background: var(--deep);
+  border: 1px solid #ffffff1e;
+  border-radius: 20px;
+  padding: clamp(18px, 2.2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.natBoardTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.natBoardStat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.natBoardStat strong {
+  font: 400 clamp(38px, 3.6vw, 56px)/0.9 var(--display);
+  color: #fff;
+}
+
+.natBoardStat.isGold strong {
+  color: var(--red);
+}
+
+.natBoardStat span {
+  display: block;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #fff;
+}
+
+.natBoardStat small {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.natBoardDivider {
+  width: 1px;
+  height: 40px;
+  background: #ffffff22;
+}
+
+.natBoardMedals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.natMedalTile {
+  background: #ffffff0a;
+  border: 1px solid #ffffff16;
+  border-top-width: 3px;
+  border-radius: 14px;
+  padding: 13px 10px;
+  text-align: center;
+}
+
+.natMedalTile.gold {
+  border-top-color: #ffbd18;
+}
+
+.natMedalTile.silver {
+  border-top-color: #cbd5e1;
+}
+
+.natMedalTile.bronze {
+  border-top-color: #e08a47;
+}
+
+.natMedalTile strong {
+  display: block;
+  font: 400 clamp(30px, 2.8vw, 42px)/1 var(--display);
+}
+
+.natMedalTile.gold strong {
+  color: #ffbd18;
+}
+
+.natMedalTile.silver strong {
+  color: #e2e8f0;
+}
+
+.natMedalTile.bronze strong {
+  color: #fdba74;
+}
+
+.natMedalTile span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+
+.natBoardRecords {
+  background: #ffffff08;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.natRecordsLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--red);
+}
+
+.natRecordGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.natRecordItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+.natRecordItem svg {
+  color: var(--red);
+  flex: none;
+  margin-top: 2px;
+}
+
+.natBoardFoot {
+  font-size: 12px;
+  font-weight: 650;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* About Links & Coach Role Subtitles */
+.aboutLinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.aboutLinks .textLink {
+  margin-top: 0;
+}
+
+.rosterNameRow {
+  display: flex;
+  align-items: center;
+}
+
+.rosterRole {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 4px;
+  padding-left: 29px;
+}
+
+@media (max-width: 960px) {
+  .nationalsSpot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .proofStatDivider {
+    display: none;
+  }
+
+  .natBoardTop {
+    gap: 12px;
+  }
+
+  .natBoardStat {
+    gap: 8px;
+  }
+
+  .natBoardStat strong {
+    font-size: 34px;
+  }
+
+  .proofStripStats {
+    gap: 16px 24px;
+  }
+
+  .nationalsCreditsInline,
+  .natRecordGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* finger-sized links on phones and tablets */
+@media (max-width: 760px), (pointer: coarse) {
+  footer .wrap:last-child > div {
+    gap: 0;
+  }
+  footer .wrap:last-child a:not(.btn, .brand),
+  .archiveTitle a,
+  .captionLink {
+    min-height: 44px;
+    align-items: center;
+  }
+  /* sits just below the hero award pill, so it gets what room there is */
+  .switcher > a {
+    min-height: 28px;
+  }
+  footer .btn {
+    margin-top: 12px;
+  }
+}
+
+/* faster ways to reach the academy */
+.quickContact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 24px;
+}
+.quickContact .btn {
+  padding: 13px 22px;
+}
+.quickContact span {
+  font-size: 14px;
+}
+.finderChat {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: 12px 0 0 20px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.finderChat:hover {
+  text-decoration: underline;
+}
+.join select {
+  appearance: none;
+  padding-right: 44px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062e24' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 15px center / 18px;
+}

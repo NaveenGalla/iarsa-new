@@ -1,0 +1,307 @@
+/* Every page takes its colours from the theme picked in the header. */
+:root {
+  --paper: #fff5e4;
+  --ink: #101c32;
+  --red: #b5c7ff;
+  --line: #101c3233;
+  --accent: #234bc5;
+  --home-hero-start: #203452;
+  --home-hero-end: #0a1222;
+  --home-panel-start: #3058d1;
+  --home-panel-end: #1b3a9d;
+  --home-hero-ink: var(--paper);
+  --home-trim-light: #5980f1;
+  /* Worked out from whichever theme is active. */
+  --skate-trim-light: var(--home-trim-light);
+  --skate-trim-mid: var(--accent);
+  --skate-trim-dark: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --wash: color-mix(in srgb, var(--paper) 94%, var(--accent));
+  --wash-strong: color-mix(in srgb, var(--paper) 87%, var(--accent));
+  --deep: color-mix(in srgb, var(--ink) 76%, #000);
+}
+
+:root[data-theme="vermilion"] {
+  --paper: #fff5e7;
+  --ink: #151c2b;
+  --red: #ffb49a;
+  --line: #151c2b33;
+  --accent: #a92c25;
+  --home-hero-start: #30394c;
+  --home-hero-end: #0d121e;
+  --home-panel-start: #bd3c2e;
+  --home-panel-end: #812019;
+  --home-trim-light: #e36f54;
+}
+
+:root[data-theme="brass"] {
+  --paper: #fff6e3;
+  --ink: #103e32;
+  --red: #d9a441;
+  --line: #103e3233;
+  --accent: #1b5948;
+  --home-hero-start: #174c3e;
+  --home-hero-end: #09291f;
+  --home-panel-start: #26705c;
+  --home-panel-end: #174c3e;
+  --home-trim-light: #468a76;
+}
+
+:root[data-theme="original"] {
+  --paper: #f8f7ed;
+  --ink: #062e24;
+  --red: #ffbd18;
+  --line: #00241f30;
+  --accent: #075141;
+  --home-hero-start: #ffdb4e;
+  --home-hero-end: #e69705;
+  --home-panel-start: #09654d;
+  --home-panel-end: #003329;
+  --home-hero-ink: var(--ink);
+  --home-trim-light: #138265;
+}
+
+.masthead {
+  gap: clamp(8px, 1.2vw, 24px);
+}
+
+header.homeNav {
+  color: var(--home-hero-ink);
+}
+
+.masthead .brand,
+.masthead > .btn {
+  flex: none;
+}
+
+.masthead nav {
+  margin-right: 0;
+  gap: clamp(12px, 1.5vw, 27px);
+}
+
+.masthead nav.open {
+  color: var(--ink);
+}
+
+.masthead .menu {
+  flex: none;
+  margin-left: 0;
+}
+
+.homeNav .menu {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.masthead nav .navMobileJoin {
+  display: none;
+}
+
+.themeSelect {
+  display: grid;
+  grid-template-columns: 13px auto 13px;
+  align-items: center;
+  flex: none;
+  border-radius: 99px;
+  box-shadow: 0 0 0 1px var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.themeSelect select {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%;
+  min-height: 44px;
+  appearance: none;
+  padding: 0 25px 0 27px;
+  border-radius: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.themeSwatch,
+.themeSelect > svg {
+  grid-row: 1;
+  pointer-events: none;
+}
+
+.themeSwatch {
+  grid-column: 1;
+  width: 12px;
+  height: 12px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: linear-gradient(125deg, var(--home-hero-start) 50%, var(--accent) 50%);
+}
+
+.themeSelect > svg {
+  grid-column: 3;
+  justify-self: end;
+  margin-right: 8px;
+}
+
+body:has(.homeNav) .campaign {
+  background: radial-gradient(
+    ellipse at 22% 30%,
+    var(--home-hero-start),
+    color-mix(in srgb, var(--home-hero-start) 35%, var(--home-hero-end)) 52%,
+    var(--home-hero-end)
+  );
+  color: var(--home-hero-ink);
+}
+
+body:has(.homeNav) .surface {
+  background: radial-gradient(ellipse at 85% 42%, var(--home-panel-start), var(--home-panel-end));
+}
+
+body:has(.homeNav) .campaign h1 {
+  color: var(--paper);
+}
+
+:root[data-theme="original"] .campaign h1 span:first-child {
+  color: var(--ink);
+}
+
+body:has(.homeNav) .posterIntro .btn {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body:has(.homeNav) .posterIntro .btn svg {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+body:has(.homeNav) .posterIntro .btn:hover {
+  background: var(--red);
+}
+
+body:has(.homeNav) .switcher small,
+body:has(.homeNav) .heroAwardPill {
+  color: var(--paper);
+}
+
+body:has(.homeNav) .heroAwardPill {
+  border: 1px solid color-mix(in srgb, var(--paper) 38%, transparent);
+  background: var(--ink);
+  box-shadow: 0 10px 24px #0002;
+}
+
+body:has(.homeNav) .heroAwardPill:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body:has(.homeNav) .heroAwardPill:hover svg:first-child {
+  color: var(--accent);
+}
+
+body .finder,
+body .paths .sportPoster {
+  background: color-mix(in srgb, var(--paper) 89%, var(--accent));
+  color: var(--ink);
+}
+
+body .paths .slalom .sportPoster {
+  background: color-mix(in srgb, var(--paper) 73%, var(--accent));
+}
+
+body .nationalsSpot {
+  border-color: color-mix(in srgb, var(--red) 25%, transparent);
+  box-shadow: 0 24px 54px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+body .nationalsBoard {
+  background: color-mix(in srgb, var(--ink) 76%, #000);
+}
+
+body :is(.finder button[aria-pressed="true"], .roster small, .textLink:hover, details[open] svg) {
+  color: var(--accent);
+}
+
+body footer a:hover {
+  color: var(--red);
+}
+
+body footer .btn:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 1140px) {
+  .masthead nav {
+    display: none;
+  }
+
+  .masthead nav.open {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 20px 5% 35px;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+  }
+
+  .masthead nav a {
+    width: fit-content;
+  }
+
+  .masthead .menu {
+    display: block;
+  }
+
+  .themeSelect {
+    margin-left: auto;
+  }
+
+  .masthead > .btn {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  body:has(.homeNav) .posterIntro {
+    color: var(--paper);
+  }
+}
+
+@media (max-width: 520px) {
+  .themeSelect {
+    flex-shrink: 1;
+    min-width: 0;
+    grid-template-columns: 13px minmax(0, auto) 13px;
+  }
+
+  .themeSelect select {
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+
+  .masthead > .btn {
+    display: none;
+  }
+
+  .masthead nav .navMobileJoin {
+    display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  .masthead .brand {
+    font-size: 29px;
+  }
+
+  .masthead .logoMark {
+    width: 32px;
+    margin-right: 0;
+  }
+
+  .themeSelect select {
+    font-size: 12px;
+    padding-inline: 23px 21px;
+  }
+}

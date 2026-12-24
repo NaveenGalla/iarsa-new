@@ -1,0 +1,1471 @@
+.journey {
+  padding: clamp(56px, 7vw, 110px) 0;
+  overflow-x: clip;
+  background: #fff;
+}
+.journey h2 {
+  font-size: clamp(38px, 5vw, 88px);
+  margin: 10px 0 18px;
+}
+.journeyHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: clamp(20px, 4vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.journeyHead h2 {
+  margin-bottom: 0;
+}
+.journeyLead {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .journeyHead {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Journey road: the mascot skates up to the podium ---------- */
+.jr {
+  position: relative;
+  height: calc(var(--n) * 90svh);
+  margin-bottom: clamp(48px, 6vw, 96px);
+}
+/* Pin under the nav, or to the very top where the nav scrolls away (home). */
+.jr {
+  --jr-top: var(--nav);
+}
+body:has(header.homeNav) .jr {
+  --jr-top: 0px;
+}
+.jrStage {
+  position: sticky;
+  top: var(--jr-top);
+  height: calc(100svh - var(--jr-top));
+  width: min(90%, 1680px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 3.5vw, 64px);
+  align-items: center;
+  padding-block: clamp(12px, 3svh, 32px);
+}
+
+/* copy column */
+.jrTitle {
+  display: none;
+}
+.jrCopy {
+  display: grid;
+  gap: clamp(18px, 3svh, 36px);
+  align-content: center;
+}
+.jrCards {
+  display: grid;
+}
+.jrCards article {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  opacity: 0;
+  transform: translateY(12px);
+  /* the old card is gone before the new one arrives, so text never overlaps */
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  pointer-events: none;
+}
+.jrCards article.now {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.16s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s;
+  pointer-events: auto;
+}
+.jrCards small {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c5a33;
+}
+.jrCards small b {
+  color: var(--ink);
+  background: var(--red);
+  border-radius: 99px;
+  padding: 4px 8px;
+  margin-right: 6px;
+}
+.jrCards h3 {
+  font: 400 clamp(34px, 3.4vw, 60px) / 0.95 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.jrCards p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 44ch;
+}
+.jrFacts {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.jrFacts > div {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+}
+.jrFacts > div + div {
+  padding-left: clamp(18px, 2.4vw, 36px);
+  border-left: 1px solid var(--line);
+}
+.jrFacts strong {
+  font: 400 clamp(38px, 3.4vw, 56px) / 0.9 var(--display);
+}
+.jrFacts span {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+  max-width: 20ch;
+}
+.jrFacts > div + div > span:first-child {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6c5a33;
+}
+.jrFacts em {
+  font: italic 400 clamp(28px, 2.4vw, 38px) / 1 Georgia, serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.jrRail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.jrRail button {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font: 700 12.5px/1 "Manrope Variable", sans-serif;
+  color: var(--muted);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.jrRail button span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0000000d;
+  font: 400 12px/1 var(--display);
+}
+.jrRail li.done button span {
+  background: var(--red);
+  color: var(--ink);
+}
+.jrRail li.now button {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #f8f7ed;
+}
+.jrRail li.now button span {
+  background: var(--red);
+  color: var(--ink);
+}
+.jrRail button:hover {
+  border-color: var(--ink);
+}
+.jrRail button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* the illustrated board */
+.jrBoard {
+  height: 100%;
+  max-height: 100%;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.jrBoard svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.jrSun {
+  fill: #ffcf3a;
+}
+.jrMoon circle {
+  fill: #fff6d6;
+}
+.jrMoon .bite {
+  fill: #0d2038;
+}
+.jrStars circle {
+  fill: #fffbe8;
+}
+.jrClouds path {
+  fill: #fff;
+  opacity: 0.85;
+}
+.jrDecor .trunk {
+  fill: #6f522a;
+}
+.jrDecor .leaf2 {
+  fill: #5d9a6c;
+}
+.jrDecor .leaf1 {
+  fill: #7fb683;
+}
+.jrSea {
+  fill: #6fb6c4;
+}
+.jrSurf {
+  fill: none;
+  stroke: #e9f6f3;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.jrHillBack {
+  fill: #e3ead2;
+}
+.jrHill {
+  fill: #c9dcbd;
+}
+.jrHillFront {
+  fill: #b3cfa5;
+}
+.jrPalm path {
+  fill: none;
+  stroke: #1f5a45;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.jrPalm .leaf {
+  stroke: #2f7a57;
+  stroke-width: 7;
+}
+.jrRoad {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 46;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jrLane {
+  fill: none;
+  stroke: #f8f7ed;
+  stroke-width: 3;
+  stroke-dasharray: 14 16;
+  opacity: 0.55;
+}
+.jrTrail {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.jrShadow {
+  fill: var(--ink);
+  opacity: 0.22;
+}
+/* her earlier selves: faded, left behind at each stop */
+.jrGhost {
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.jrGhost.on {
+  opacity: 0.6;
+}
+/* stops she hasn't reached yet sit quietly in the scene */
+.jrSt {
+  transition: opacity 0.5s ease;
+}
+.jrJudges:not(.on),
+.jrPodium:not(.on) .pole,
+.jrArena:not(.on) {
+  opacity: 0.45;
+}
+
+/* station props: everything starts asleep, wakes up when she arrives */
+.jrSt,
+.jrSt * {
+  transform-box: fill-box;
+}
+.jrCones .cone {
+  fill: #ff631c;
+}
+.jrCones .coneBase {
+  fill: var(--ink);
+}
+.jrCones .coneG {
+  transform-origin: 50% 100%;
+}
+.jrCones.on .coneG {
+  animation: jrWobble 0.7s ease-in-out both;
+}
+.jrCones.on > g:nth-child(2) .coneG {
+  animation-delay: 0.08s;
+}
+.jrCones.on > g:nth-child(3) .coneG {
+  animation-delay: 0.16s;
+}
+@keyframes jrWobble {
+  30% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+
+.jrMusic .box {
+  fill: #ff631c;
+}
+.jrMusic .spk {
+  fill: var(--ink);
+}
+.jrMusic .cone2 {
+  fill: var(--red);
+}
+.jrMusic .handle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.jrMusic .notes {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 4;
+  opacity: 0;
+}
+.jrMusic.on .notes {
+  animation: jrNotes 2.4s ease-in-out 3;
+}
+.jrMusic.on .spk {
+  transform-origin: center;
+  animation: jrThump 0.6s ease-in-out 12 alternate;
+}
+@keyframes jrNotes {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes jrThump {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.jrJudges .table {
+  fill: var(--ink);
+}
+.jrJudges .tableText {
+  font: 400 17px var(--display);
+  letter-spacing: 0.12em;
+  fill: var(--red);
+}
+.jrJudges .head {
+  fill: #b9794f;
+}
+.jrJudges .hair {
+  fill: #2a1a12;
+}
+.jrJudges .body.b0 {
+  fill: #ff631c;
+}
+.jrJudges .body.b1 {
+  fill: #138265;
+}
+.jrJudges .body.b2 {
+  fill: #6c5a33;
+}
+.jrJudges .paddle line {
+  stroke: #6f522a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.jrJudges .paddle rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.jrJudges .paddle path {
+  fill: none;
+  stroke: #138265;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jrJudges .paddle {
+  transform-origin: 50% 100%;
+  transform: translateY(46px) scaleY(0.2);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--k) * 0.12s),
+    opacity 0.2s ease calc(var(--k) * 0.12s);
+}
+.jrJudges.on .paddle {
+  transform: none;
+  opacity: 1;
+}
+
+.jrArena .stand {
+  fill: #138265;
+}
+.jrArena .roof,
+.jrArena .deck {
+  fill: var(--ink);
+}
+.jrArena .crowd .c0 {
+  fill: #ffbd18;
+}
+.jrArena .crowd .c1 {
+  fill: #ff631c;
+}
+.jrArena .crowd .c2 {
+  fill: #f8f7ed;
+}
+.jrArena .pole {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.jrArenaLights .lamp {
+  fill: #5d6b66;
+  transition: fill 0.3s ease;
+}
+.jrArenaLights.on .lamp {
+  fill: #fff6a8;
+}
+.jrArenaLights .beam {
+  fill: #fff2a0;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.15s;
+}
+.jrArenaLights.on .beam {
+  opacity: 0.55;
+}
+.jrArena .banner {
+  fill: var(--red);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.jrArena .bannerText {
+  font: 400 19px var(--display);
+  letter-spacing: 0.06em;
+  fill: var(--ink);
+}
+.jrArenaLights .medal path {
+  fill: none;
+  stroke: #ff631c;
+  stroke-width: 3.5;
+}
+.jrArenaLights .medal circle {
+  fill: var(--red);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.jrArenaLights .medal {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.35s + var(--k) * 0.1s),
+    opacity 0.2s ease calc(0.35s + var(--k) * 0.1s);
+}
+.jrArenaLights.on .medal {
+  opacity: 1;
+  transform: none;
+}
+.jrHome line {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.jrHome rect {
+  fill: #f8f7ed;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.jrHome text {
+  font: 800 16px "Manrope Variable", sans-serif;
+  fill: var(--ink);
+}
+.jrHome .sub {
+  font: 700 12px "Manrope Variable", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: #6c5a33;
+}
+
+/* growth: a "+trait" tag pops over her at each station */
+.jrTag {
+  animation: jrTag 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.jrTag rect {
+  fill: var(--ink);
+}
+.jrTag text {
+  font: italic 400 22px Georgia, serif;
+  fill: var(--red);
+}
+@keyframes jrTag {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.04);
+  }
+  28%,
+  72% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1);
+  }
+}
+
+/* growth meter on the board */
+.jrFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff4e2;
+}
+.jrHud {
+  position: absolute;
+  z-index: 1;
+  top: 3.2%;
+  right: 2.6%;
+  background: #fffdf5e6;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 12px 12px;
+}
+.jrHud > span {
+  display: block;
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6c5a33;
+  margin-bottom: 8px;
+}
+.jrHud ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.jrHud li {
+  font: italic 400 14px/1 Georgia, serif;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px dashed #0000003a;
+  color: #55554d;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.jrHud li.got {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: #f8f7ed;
+}
+.jrHud li.new {
+  background: var(--red);
+  border-color: var(--ink);
+  color: var(--ink);
+  animation: jrGot 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes jrGot {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.jrPodium .tier {
+  fill: #f8f7ed;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.jrPodium .tier.one {
+  fill: var(--red);
+}
+.jrPodium .tier.two {
+  fill: #dfe3e6;
+}
+.jrPodium .tier.three {
+  fill: #e7a970;
+}
+.jrPodium .plinth {
+  fill: var(--ink);
+}
+.jrPodium .tierNum.small {
+  font-size: 22px;
+}
+.jrStart rect {
+  fill: #fff;
+}
+.jrStart rect.dark {
+  fill: var(--ink);
+}
+/* name plate at each stop: shows once she has been there */
+.jrPlate {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.jrPlate.on {
+  opacity: 1;
+}
+.jrPlate rect {
+  fill: #fffdf5;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.jrPlate text {
+  font: 800 15px "Manrope Variable", sans-serif;
+  fill: var(--ink);
+}
+.jrPlate .n {
+  fill: #c98a00;
+}
+.jrPodium .tierNum {
+  font: 400 34px var(--display);
+  fill: var(--ink);
+}
+.jrPodium .pole {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.jrPodium .flag {
+  transform: translateY(96px);
+  opacity: 0;
+  transition:
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s,
+    opacity 0.3s ease 0.3s;
+}
+.jrPodium.on .flag {
+  transform: none;
+  opacity: 1;
+}
+.jrFinale .spot {
+  fill: #fff4b8;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s;
+}
+.jrFinale.on .spot {
+  opacity: 0.22;
+}
+.jrFinale .burst line {
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.jrFinale .burst line:nth-child(3n) {
+  stroke: #ff631c;
+}
+.jrFinale .burst line:nth-child(3n + 1) {
+  stroke: #fff;
+}
+.jrFinale .burst {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* a few bursts over the summit, then the night goes quiet */
+.jrFinale.on .burst {
+  animation: jrBurst 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) calc(0.6s + var(--k) * 0.35s) 3 both;
+}
+@keyframes jrBurst {
+  0% {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* Wide screens: the map opens out to fill the screen and the copy floats
+   over its left side as a card. */
+/* The map fills the screen and the copy floats over it as a card: on the
+   left on wide screens, docked at the bottom on phones. */
+.jrStage {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+.jrBoard {
+  position: absolute;
+  inset: 0;
+}
+.jrFrame {
+  --shut: calc(1 - var(--open, 1));
+  border-radius: 0;
+  clip-path: inset(
+    calc(var(--shut) * 4svh) calc(var(--shut) * 5vw) round calc(var(--shut) * 32px)
+  );
+}
+/* once fully open there is nothing to clip, so drop the mask */
+.jrFrame.open {
+  clip-path: none;
+}
+.jrCopy {
+  --shut: calc(1 - var(--open, 1));
+  position: absolute;
+  z-index: 2;
+  background: #fffdf5;
+  border: 1px solid #00000014;
+  box-shadow: 0 24px 60px -24px #0c2a2259;
+  opacity: clamp(0, (var(--open, 1) - 0.75) * 4, 1);
+}
+.jrTitle {
+  display: block;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font:
+    700 clamp(22px, 2.2vw, 36px) / 1.04 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+.jrTitle em {
+  font:
+    italic 1.14em/0.89 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: inherit;
+}
+.jrRail {
+  border-top: 1px solid var(--line);
+}
+.jrRail button {
+  padding: 5px 10px 5px 5px;
+  font-size: 12px;
+}
+.jrRail button span {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 901px) {
+  .jrCopy {
+    left: clamp(20px, 3vw, 56px);
+    top: 50%;
+    width: min(420px, 34vw);
+    padding: clamp(20px, 2.2vw, 30px);
+    gap: 20px;
+    border-radius: 24px;
+    transform: translateY(calc(-50% + var(--shut, 0) * 40px));
+  }
+  .jrTitle {
+    padding-bottom: 16px;
+  }
+  .jrCards h3 {
+    font-size: clamp(30px, 2.6vw, 44px);
+  }
+  .jrCards p {
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .jrFacts strong {
+    font-size: clamp(34px, 2.8vw, 46px);
+  }
+  .jrFacts em {
+    font-size: clamp(24px, 2vw, 32px);
+  }
+  .jrRail {
+    padding-top: 16px;
+  }
+}
+
+/* Phones: full-screen map, traits along the top, a compact card docked at
+   the bottom. The camera frames her in the space between the two. */
+@media (max-width: 900px) {
+  .jr {
+    height: calc(var(--n) * 100svh);
+  }
+  .jrCopy {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 16px 16px 14px;
+    gap: 12px;
+    border-radius: 20px;
+    transform: translateY(calc(var(--shut, 0) * 40px));
+  }
+  .jrTitle {
+    padding-bottom: 10px;
+    font-size: 21px;
+  }
+  .jrCards article {
+    gap: 8px;
+  }
+  .jrCards small {
+    font-size: 12px;
+  }
+  .jrCards h3 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .jrCards p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: none;
+  }
+  .jrFacts {
+    padding-top: 10px;
+    gap: 14px;
+  }
+  .jrFacts > div + div {
+    padding-left: 14px;
+  }
+  .jrFacts strong {
+    font-size: 30px;
+  }
+  .jrFacts em {
+    font-size: 22px;
+  }
+  .jrFacts span {
+    font-size: 12px;
+  }
+  /* the step buttons shrink to numbered dots */
+  .jrRail {
+    padding-top: 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .jrRail button {
+    font-size: 0;
+    gap: 0;
+    padding: 3px;
+  }
+  .jrRail button span {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .jrRail li.now button {
+    font-size: 12px;
+    gap: 7px;
+    padding: 3px 12px 3px 3px;
+  }
+  .jrHud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 6px;
+    border-radius: 99px;
+    background: #fffdf5e6;
+  }
+  .jrHud > span {
+    display: none;
+  }
+  .jrHud ol {
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jrHud li {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    font-size: 12px;
+    padding: 5px 2px;
+  }
+}
+/* short phones: drop the trait note so the map keeps some room */
+@media (max-width: 900px) and (max-height: 700px) {
+  .jrFacts > div + div > span:last-child {
+    display: none;
+  }
+  .jrTitle {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jrCones.on .coneG,
+  .jrMusic.on .notes,
+  .jrMusic.on .spk,
+  .jrTag,
+  .jrHud li.new,
+  .jrFinale.on .burst {
+    animation: none;
+  }
+  .jrMusic.on .notes {
+    opacity: 1;
+  }
+  .jrArenaLights .medal,
+  .jrGhost,
+  .jrJudges .paddle,
+  .jrPodium .flag,
+  .jrCards article,
+  .jrCards article.now {
+    transition: none;
+  }
+}
+
+.pinnacle {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 40px);
+  margin-bottom: 28px;
+}
+.pinnacleHead {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.pinnacleHead svg {
+  color: var(--red);
+  flex: none;
+  margin-top: 6px;
+}
+.pinnacleHead h3 {
+  font: 400 clamp(26px, 3vw, 40px) / 1 var(--display);
+  text-transform: uppercase;
+}
+.pinnacleHead p {
+  margin-top: 8px;
+  color: #dbe4e0;
+}
+.pinnacleList {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.pinnacleList li {
+  border: 1px solid #ffffff2e;
+  border-left: 4px solid #ffbd18;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+.pinnacleList li.silver {
+  border-left-color: #c9d1d6;
+}
+.pinnacleList li.bronze {
+  border-left-color: #c9803f;
+}
+.pinnacleList span {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.pinnacleList small {
+  color: #dbe4e0;
+}
+.pinnacleNote {
+  margin-top: 20px;
+  font-size: 13.5px;
+  color: #b9c7c1;
+}
+.journeyCta {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* Animated skate diagram */
+.skateDiagram {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 14px 14px 10px;
+}
+.skateDiagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.skateDiagram figcaption {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 6px 6px 2px;
+}
+.sdBody {
+  animation: sdRock 4.8s ease-in-out infinite;
+  transform-origin: 250px 190px;
+}
+.sdWheel {
+  animation: sdSpin 1.6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sdTrack {
+  stroke-dasharray: 10 14;
+  animation: sdTrack 0.9s linear infinite;
+}
+.sdLabel {
+  opacity: 0;
+  animation: sdLabel 12s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.4s);
+}
+.sdLabel text {
+  font: 800 12px "Manrope Variable", sans-serif;
+  fill: var(--ink);
+}
+.sdLabel line,
+.sdLabel circle {
+  stroke: var(--red);
+  fill: var(--red);
+}
+.sdLabel line {
+  stroke-width: 1.5;
+}
+@keyframes sdSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sdRock {
+  50% {
+    transform: rotate(-2.2deg) translateY(-2px);
+  }
+}
+@keyframes sdTrack {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes sdLabel {
+  0%,
+  4% {
+    opacity: 0;
+  }
+  10%,
+  22% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sdBody,
+  .sdWheel,
+  .sdTrack {
+    animation: none;
+  }
+  .sdLabel {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+
+/* ---------- /journey: the full page ---------- */
+.jp {
+  background: var(--paper);
+  overflow-x: clip;
+}
+.jpHero {
+  padding: clamp(28px, 5vw, 72px) 0 clamp(32px, 5vw, 64px);
+}
+.jpCrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.jpCrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.jpHero h1 {
+  text-transform: none;
+  font:
+    700 clamp(46px, 7.4vw, 140px) / 1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 10px 0 22px;
+}
+.jpHero h1 em {
+  font:
+    italic 1.14em/0.89 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  color: inherit;
+}
+.jpLead {
+  max-width: 58ch;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.jpStops {
+  list-style: none;
+  padding: 0;
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jpStops a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: 700 14px/1 "Manrope Variable", sans-serif;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.jpStops a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.jpStops b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--ink);
+  font: 400 13px/1 var(--display);
+}
+.jpHint {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #6c5a33;
+}
+
+/* one chapter per stop; the colours follow the sky on the map, dawn to night */
+.jpChapter {
+  --bg: #fff4e2;
+  --fg: var(--ink);
+  --soft: #2c4a41;
+  --card: #fffdf5;
+  background: var(--bg);
+  color: var(--fg);
+  padding: clamp(56px, 8vw, 120px) 0;
+  scroll-margin-top: var(--nav);
+}
+.jpC2 {
+  --bg: #e9f3ee;
+}
+.jpC3 {
+  --bg: #ffe9c4;
+}
+.jpC4 {
+  --bg: #f6c9a6;
+}
+.jpC5 {
+  --bg: #0f2440;
+  --fg: #f8f7ed;
+  --soft: #c9d4e2;
+  --card: #18304f;
+}
+.jpChapterIn {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: start;
+}
+.jpChapterHead {
+  position: sticky;
+  top: calc(var(--nav) + 32px);
+  display: grid;
+  gap: 14px;
+}
+.jpNum {
+  font: 400 clamp(72px, 9vw, 160px) / 0.8 var(--display);
+  color: var(--red);
+  -webkit-text-stroke: 2px var(--fg);
+}
+.jpChapterHead small {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.jpChapterHead h2 {
+  font: 400 clamp(38px, 4.4vw, 76px) / 0.95 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.jpChapterHead p {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: var(--soft);
+  max-width: 44ch;
+}
+.jpGrow {
+  display: grid;
+  gap: 4px;
+  padding-top: 16px;
+  margin-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+}
+.jpGrow span {
+  font-size: 14px;
+  color: var(--soft);
+}
+.jpGrow span:first-child {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.jpGrow em {
+  font: italic 400 clamp(30px, 2.6vw, 42px) / 1 Georgia, serif;
+  color: var(--fg, var(--ink));
+}
+.jpChapterBody {
+  display: grid;
+  gap: 16px;
+}
+.jpCard {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 22px;
+  padding: clamp(20px, 2.2vw, 30px);
+  display: grid;
+  gap: 12px;
+}
+.jpCard h3 {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.jpLearn {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.jpLearn li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.jpLearn li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px var(--card);
+  outline: 2px solid var(--fg);
+}
+.jpNote {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.jpMedals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+.jpMedal {
+  display: grid;
+  gap: 8px;
+}
+.jpMedalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+.jpMedalHead strong {
+  font: 400 clamp(34px, 3vw, 48px) / 1 var(--display);
+}
+.jpMedalBar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.jpMedalBar .g {
+  background: #f2b700;
+}
+.jpMedalBar .s {
+  background: #b9c2c8;
+}
+.jpMedalBar .b {
+  background: #c9874f;
+}
+.jpMedal p {
+  font-size: 13px;
+  color: var(--soft);
+}
+.jpHighlight {
+  background: var(--ink);
+  color: var(--paper);
+}
+.jpHighlight h3 {
+  color: var(--paper);
+}
+.jpHighlight strong {
+  font: 400 clamp(56px, 6vw, 96px) / 0.9 var(--display);
+  color: var(--red);
+}
+.jpHighlight p {
+  color: #d9e2dc;
+  line-height: 1.5;
+}
+.jpClass strong {
+  font: 400 clamp(28px, 2.4vw, 38px) / 1 var(--display);
+  text-transform: uppercase;
+}
+.jpClass p {
+  font-weight: 700;
+  font-size: 15px;
+}
+.jpClass ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.jpCard .textLink {
+  justify-self: start;
+  color: inherit;
+}
+.jpPinnacle {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+}
+.jpPinnacle li {
+  display: grid;
+  gap: 2px;
+}
+.jpPinnacle span {
+  font-size: 13px;
+  color: var(--soft);
+}
+.jpNext {
+  display: grid;
+  gap: 6px;
+  padding: 18px 4px 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.jpNext span {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.jpEnd {
+  padding: clamp(64px, 9vw, 140px) 0;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.jpEnd h2 {
+  max-width: 16ch;
+}
+.jpEnd p {
+  font-size: 18px;
+  color: var(--muted);
+}
+.jpEndLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+/* the road on this page sits under a sticky nav */
+.jp .jr {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .jpChapterIn {
+    grid-template-columns: 1fr;
+  }
+  .jpChapterHead {
+    position: static;
+  }
+  .jpNum {
+    font-size: 84px;
+  }
+}
+
+/* link from the home section to the full page */
+.journeyMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}

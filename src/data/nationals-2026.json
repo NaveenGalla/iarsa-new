@@ -1,0 +1,857 @@
+{
+  "title": "IARSA Medal Winners – 64th National Roller Skating Championship 2026",
+  "academy": {
+    "name": "Indian Amateur Roller Sports Academy",
+    "short_name": "IARSA",
+    "city": "Visakhapatnam",
+    "name_note": "The medal-winners poster reads 'Indian Amateur Roller Sports Academy'. The results poster reads 'Indian Amateur Roller Skating Academy (IARSA)'. 'Indian Amateur Roller Sports Academy' is used throughout this package."
+  },
+  "event": {
+    "name": "64th National Roller Skating Championship 2026",
+    "name_as_on_results_poster": "64th National Roller Skating Championships 2026",
+    "venue_city": "Bengaluru",
+    "venue_state": "Karnataka",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-15",
+    "dates_display": "5 – 15 December 2026",
+    "federation": "Roller Skating Federation of India (India Skate, RSFI estd. 1955)",
+    "host": "Karnataka Roller Skating Association (KRSA, since 1976)"
+  },
+  "headline": {
+    "result": "100% Result",
+    "skaters_participated": 34,
+    "skaters_won_medals": 34,
+    "skaters_won_medals_display": "34/34 skaters won medals",
+    "total_medals": 45,
+    "gold": 17,
+    "silver": 18,
+    "bronze": 10,
+    "counting_rule": "Team and pair events (Show Group, Precision, Pair Skating, Couple Dance) count as one medal each, matching the poster total of 45.",
+    "per_skater_medal_entries": {
+      "total": 63,
+      "gold": 27,
+      "silver": 24,
+      "bronze": 12,
+      "note": "If every member of a team or pair is counted separately."
+    },
+    "unique_skaters_in_results": 34
+  },
+  "badges": [
+    {
+      "text": "Highest Gold Medals Artistic in Andhra Pradesh"
+    },
+    {
+      "text": "Highest Silver Medals Artistic in Andhra Pradesh"
+    },
+    {
+      "text": "Highest Bronze Medals Artistic in Andhra Pradesh"
+    },
+    {
+      "text": "Highest Medal Artistic – 45 Medals in Andhra Pradesh"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Simhadri",
+      "roles": [
+        "Senior Artistic Coach"
+      ]
+    },
+    {
+      "name": "Seelam Lakshman",
+      "roles": [
+        "Founder – IARSA",
+        "Vice Chairman – Artistic Skating, RSFI"
+      ]
+    }
+  ],
+  "disciplines": [
+    {
+      "discipline": "Figure Skating",
+      "type": "individual",
+      "medals": {
+        "gold": 5,
+        "silver": 1,
+        "bronze": 2,
+        "total": 8
+      },
+      "skater_medal_entries": 8,
+      "age_groups": [
+        {
+          "age_group": "6 – 8 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Maheera Akella",
+              "gender": "Girl",
+              "medal": "Gold"
+            }
+          ]
+        },
+        {
+          "age_group": "8 – 10 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Dakuri Venkata Pasyath",
+              "gender": "Boy",
+              "medal": "Gold"
+            }
+          ]
+        },
+        {
+          "age_group": "10 – 12 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Tej Saket Karthikeya Puvvala",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "12 – 15 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Adatravu Chetan Ashish",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Atchi Rashmitha",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Bendi Rushil",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "15 – 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Atchi Vainavi",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Kopparapu Kyvalya",
+              "gender": "Boy",
+              "medal": "Gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "discipline": "Free Skating",
+      "type": "individual",
+      "medals": {
+        "gold": 2,
+        "silver": 2,
+        "bronze": 2,
+        "total": 6
+      },
+      "skater_medal_entries": 6,
+      "age_groups": [
+        {
+          "age_group": "6 – 8 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Garigipati Harshini",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Maheera Akella",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Vijay Anumalasetty",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "8 – 10 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Dakuri Venkata Pasyath",
+              "gender": "Boy",
+              "medal": "Gold"
+            }
+          ]
+        },
+        {
+          "age_group": "10 – 12 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Mamidipalli Sai Prajwal Karthikeya",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "12 – 15 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Sameeksha Pondala",
+              "gender": "Girl",
+              "medal": "Silver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "discipline": "Inline Skating",
+      "type": "individual",
+      "medals": {
+        "gold": 5,
+        "silver": 6,
+        "bronze": 0,
+        "total": 11
+      },
+      "skater_medal_entries": 11,
+      "age_groups": [
+        {
+          "age_group": "8 – 10 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Madisi Chaahana",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Vegiraju Arnav Varma",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        },
+        {
+          "age_group": "10 – 12 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Bandaru Laasya Sri",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Kaligetla Charvik Sri Ram",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 3,
+              "name": "Tej Saket Karthikeya Puvvala",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        },
+        {
+          "age_group": "12 – 15 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Atchi Rashmitha",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Rajaprabu Jessica Sree",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Bendi Rushil",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        },
+        {
+          "age_group": "15 – 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Kopparapu Kyvalya",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Jessy Raj Mathrapu",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Koribilli Suhas",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "discipline": "Solo Dance",
+      "type": "individual",
+      "medals": {
+        "gold": 2,
+        "silver": 6,
+        "bronze": 4,
+        "total": 12
+      },
+      "skater_medal_entries": 12,
+      "age_groups": [
+        {
+          "age_group": "6 – 8 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Vijay Anumalasetty",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Maheera Akella",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Garigipati Harshini",
+              "gender": "Girl",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "8 – 10 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Dakuri Venkata Pasyath",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Galla Monavi",
+              "gender": "Girl",
+              "medal": "Bronze"
+            },
+            {
+              "list_no": 3,
+              "name": "Vegiraju Arnav Varma",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "10 – 12 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Kaligetla Charvik Sri Ram",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        },
+        {
+          "age_group": "12 – 15 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Bendi Rushil",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        },
+        {
+          "age_group": "15 – 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Jessy Raj Mathrapu",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 2,
+              "name": "Kopparapu Kyvalya",
+              "gender": "Boy",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Koribilli Suhas",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ]
+        },
+        {
+          "age_group": "AB 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Pilla Hari Kamal Naidu",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "discipline": "Couple Dance",
+      "type": "pair",
+      "medals": {
+        "gold": 2,
+        "silver": 2,
+        "bronze": 1,
+        "total": 5
+      },
+      "skater_medal_entries": 9,
+      "age_groups": [
+        {
+          "age_group": "6 – 8 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Maheera Akella",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Vijay Anumalasetty",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 3,
+              "name": "Vegiraju Abhiram Varma",
+              "gender": "Boy",
+              "medal": "Bronze"
+            },
+            {
+              "list_no": 4,
+              "name": "Chaitra Ravi",
+              "gender": "Girl",
+              "medal": "Bronze"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Gold",
+              "members": [
+                {
+                  "name": "Maheera Akella",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Vijay Anumalasetty",
+                  "gender": "Boy"
+                }
+              ]
+            },
+            {
+              "medal": "Bronze",
+              "members": [
+                {
+                  "name": "Vegiraju Abhiram Varma",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Chaitra Ravi",
+                  "gender": "Girl"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        },
+        {
+          "age_group": "8 – 10 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Garigipati Harshini",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Dakuri Venkata Pasyath",
+              "gender": "Boy",
+              "medal": "Gold"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Gold",
+              "members": [
+                {
+                  "name": "Garigipati Harshini",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Dakuri Venkata Pasyath",
+                  "gender": "Boy"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        },
+        {
+          "age_group": "15 – 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Jessy Raj Mathrapu",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 2,
+              "name": "Kopparapu Kyvalya",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Silver",
+              "members": [
+                {
+                  "name": "Jessy Raj Mathrapu",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Kopparapu Kyvalya",
+                  "gender": "Boy"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        },
+        {
+          "age_group": "AB 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Pilla Hari Kamal Naidu",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Silver",
+              "members": [
+                {
+                  "name": "Pilla Hari Kamal Naidu",
+                  "gender": "Boy"
+                }
+              ],
+              "note": "Only one IARSA skater is listed on the poster for this medal."
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        }
+      ]
+    },
+    {
+      "discipline": "Pair Skating",
+      "type": "pair",
+      "medals": {
+        "gold": 0,
+        "silver": 0,
+        "bronze": 1,
+        "total": 1
+      },
+      "skater_medal_entries": 2,
+      "age_groups": [
+        {
+          "age_group": "15 – 18 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Maddi Varshika Reddy",
+              "gender": "Girl",
+              "medal": "Bronze"
+            },
+            {
+              "list_no": 2,
+              "name": "Maddi Vikranth Reddy",
+              "gender": "Boy",
+              "medal": "Bronze"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Bronze",
+              "members": [
+                {
+                  "name": "Maddi Varshika Reddy",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Maddi Vikranth Reddy",
+                  "gender": "Boy"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        }
+      ]
+    },
+    {
+      "discipline": "Precision",
+      "type": "team",
+      "medals": {
+        "gold": 0,
+        "silver": 1,
+        "bronze": 0,
+        "total": 1
+      },
+      "skater_medal_entries": 6,
+      "age_groups": [
+        {
+          "age_group": null,
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Gembali Lakshith",
+              "gender": "Boy",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 2,
+              "name": "Maddi Vikranth Reddy",
+              "gender": "Boy",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 3,
+              "name": "Rajaprabu Kevin Karthikeyan",
+              "gender": "Boy",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 4,
+              "name": "Koribilli Lasya",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 5,
+              "name": "Patta Ashrita Varma",
+              "gender": "Girl",
+              "medal": "Silver"
+            },
+            {
+              "list_no": 6,
+              "name": "Pilla Hari Kamal Naidu",
+              "gender": "Boy",
+              "medal": "Silver"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Silver",
+              "members": [
+                {
+                  "name": "Gembali Lakshith",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Maddi Vikranth Reddy",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Rajaprabu Kevin Karthikeyan",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Koribilli Lasya",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Patta Ashrita Varma",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Pilla Hari Kamal Naidu",
+                  "gender": "Boy"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        }
+      ]
+    },
+    {
+      "discipline": "Show Group",
+      "type": "team",
+      "medals": {
+        "gold": 1,
+        "silver": 0,
+        "bronze": 0,
+        "total": 1
+      },
+      "skater_medal_entries": 9,
+      "age_groups": [
+        {
+          "age_group": "10 – 12 Years",
+          "results": [
+            {
+              "list_no": 1,
+              "name": "Garigipati Varshini",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 2,
+              "name": "Shaik Saidah Afrin",
+              "gender": "Girl",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 3,
+              "name": "Kaligetla Charvik Sri Ram",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 4,
+              "name": "Mamidipalli Sai Prajwal Karthikeya",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 5,
+              "name": "Tej Saket Karthikeya Puvvala",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 6,
+              "name": "Adatravu Chetan Ashish",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 7,
+              "name": "Kalluri Needesh",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 8,
+              "name": "Vihaan Chepuru",
+              "gender": "Boy",
+              "medal": "Gold"
+            },
+            {
+              "list_no": 9,
+              "name": "Yerra Sri Sai Dedeep",
+              "gender": "Boy",
+              "medal": "Gold"
+            }
+          ],
+          "medal_units": [
+            {
+              "medal": "Gold",
+              "members": [
+                {
+                  "name": "Garigipati Varshini",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Shaik Saidah Afrin",
+                  "gender": "Girl"
+                },
+                {
+                  "name": "Kaligetla Charvik Sri Ram",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Mamidipalli Sai Prajwal Karthikeya",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Tej Saket Karthikeya Puvvala",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Adatravu Chetan Ashish",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Kalluri Needesh",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Vihaan Chepuru",
+                  "gender": "Boy"
+                },
+                {
+                  "name": "Yerra Sri Sai Dedeep",
+                  "gender": "Boy"
+                }
+              ]
+            }
+          ],
+          "medal_counting": "Each pair/team medal counts once toward the 45."
+        }
+      ]
+    }
+  ],
+  "data_notes": [
+    "Checked row by row against the IARSA Medal Winners poster: every event, age group, name, gender and medal matches posters-2026-12-15/data.json, so no corrections were needed.",
+    "Adatravu Chetan Ashish is listed as 'Girl' in Figure Skating (12–15 Years) and as 'Boy' in Show Group (10–12 Years) on the poster. Both are kept as printed; please confirm the correct gender.",
+    "'list_no' is the row number printed on the poster within each age group. It is not a finishing position.",
+    "Precision has no age group on the poster.",
+    "In Couple Dance, AB 18 Years, only Pilla Hari Kamal Naidu is listed for the silver medal."
+  ],
+  "source": "IARSA Medal Winners poster and IARSA results poster for the 64th National Roller Skating Championship 2026, supplied by Naveen on 17 Dec 2026.",
+  "generated": "17 Dec 2026"
+}

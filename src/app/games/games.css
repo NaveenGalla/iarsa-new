@@ -1,0 +1,2974 @@
+/* IARSA Skating Arcade — Scoped Styles */
+.page.arcadePageWrap {
+  padding-top: clamp(20px, 3vw, 44px);
+  padding-bottom: clamp(48px, 6vw, 90px);
+}
+
+.page.arcadePageWrap:has(.arcadeGameShell) {
+  padding-top: clamp(10px, 1.8svh, 22px);
+}
+
+.arcadeRoot {
+  width: min(94%, 1320px);
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.arcadeRoot h1,
+.arcadeRoot h2,
+.arcadeRoot h3 {
+  text-transform: none;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.arcadeRoot p {
+  margin: 0;
+}
+
+/* Hub Hero + Rank Card */
+.arcadeHeroWrap {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: stretch;
+  margin-bottom: clamp(28px, 3.6vw, 52px);
+}
+
+.arcadeHeroText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.arcadeHubKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 12px/1.3 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.arcadeHeroText h1 {
+  font: 400 clamp(44px, 5.4vw, 88px)/0.96 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.arcadeHeroText h1 em {
+  font: italic 1.08em/0.9 Georgia, serif;
+  color: var(--accent);
+  text-transform: none;
+}
+
+.arcadeHeroText p {
+  max-width: 52ch;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.arcadeRankCard {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 20px;
+  padding: clamp(20px, 2.4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.arcadeRankTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.arcadeRankTop small {
+  display: block;
+  font: 800 12px/1.3 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.arcadeRankTop h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.5vw, 38px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.arcadeRankMeter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arcadeRankTrack {
+  height: 10px;
+  border-radius: 99px;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+
+.arcadeRankFill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ffbd18, #34d399);
+  transition: width 0.4s ease;
+}
+
+.arcadeRankLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.arcadeRankStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff1c;
+}
+
+.arcadeRankStats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arcadeRankStats strong {
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 850;
+  color: #fff;
+}
+
+.arcadeRankStats small {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+/* Game cabinets */
+.arcadeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.cabinetCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 5%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cabinetCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px color-mix(in srgb, var(--ink) 11%, transparent);
+}
+
+.cabinetPoster {
+  background: var(--cab-surface);
+  color: #fff;
+  padding: 16px 20px 6px;
+  position: relative;
+  border-bottom: 3px solid var(--cab-accent);
+}
+
+.cabinetPosterTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabinetDiscipline {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cab-soft);
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #ffffff14;
+}
+
+.cabinetSvg {
+  width: 100%;
+  height: 148px;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.cabinetCard:hover .cabinetSvg {
+  transform: scale(1.03);
+}
+
+.cabinetBody {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.cabinetTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabinetTitleRow h3 {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.5vw, 38px);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.cabinetPlayBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.22s;
+}
+
+.cabinetCard:hover .cabinetPlayBtn {
+  background: var(--cab-accent);
+  color: var(--ink);
+  transform: scale(1.08);
+}
+
+.cabinetBody p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cabinetModes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cabinetModes span {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  color: var(--muted);
+}
+
+.cabinetFooter {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.cabinetBest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cabinetBest strong {
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.cabinetControls {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* Medal Pills */
+.arcadeMedalPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.medal-none {
+  background: #ffffff14;
+  color: #cbd5e1;
+}
+
+.medal-bronze {
+  background: #7c2d12;
+  color: #fed7aa;
+  border: 1px solid #fb923c;
+}
+
+.medal-silver {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.medal-gold {
+  background: #78350f;
+  color: #fef08a;
+  border: 1px solid #ffbd18;
+}
+
+.medal-crown {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+  color: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+/* Trophy Cabinet */
+.arcadeTrophySection {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  border-radius: 22px;
+  padding: clamp(20px, 2.8vw, 34px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+}
+
+.arcadeTrophyHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.arcadeTrophyHead h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.8vw, 40px);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.arcadeBadgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arcadeBadgeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  transition: transform 0.2s;
+}
+
+.arcadeBadgeCard.unlocked {
+  background: var(--wash);
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.arcadeBadgeCard.locked {
+  background: var(--wash);
+  opacity: 0.62;
+}
+
+.arcadeBadgeDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 2px solid;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink);
+}
+
+.arcadeBadgeCard.locked .arcadeBadgeDot {
+  color: #64748b;
+}
+
+.arcadeBadgeCard strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 850;
+  margin-bottom: 2px;
+}
+
+.arcadeBadgeCard p {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.arcadeConfirmReset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.arcadeRinkBanner {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 38px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.arcadeRinkBanner .arcadeHubKicker {
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.arcadeRinkBanner h3 {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.8vw, 42px);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.arcadeRinkBanner p {
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.arcadeRinkBanner .btn {
+  background: var(--red);
+  color: var(--ink);
+}
+
+.arcadeRinkBanner .btn:hover {
+  background: #fff;
+}
+
+/* Active Game Shell */
+.arcadeGameShell {
+  max-width: 1040px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arcadeTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.arcadeTopLeft,
+.arcadeTopRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arcadeBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  font-size: 13.5px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.arcadeBackLink:hover {
+  background: var(--red);
+}
+
+.arcadeGameSelect {
+  display: none;
+}
+
+.arcadeSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.arcadeSwitchTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 750;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.arcadeSwitchTab.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.arcadeSwitchDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.arcadeBestChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.arcadeIconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.arcadeIconBtn:hover,
+.arcadeIconBtn.active {
+  background: var(--red);
+}
+
+.arcadeIconBtn.darkBtn {
+  background: #ffffff1a;
+  color: #fff;
+  border-color: #ffffff29;
+}
+
+.arcadeIconBtn.darkBtn:hover {
+  background: #ffbd18;
+  color: var(--ink);
+}
+
+.arcadeSubHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.arcadeGameKicker {
+  display: block;
+  font: 800 12px/1.2 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.arcadeSubHeader h1 {
+  font: 400 clamp(32px, 4vw, 52px)/0.98 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.arcadeConfigRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arcadePillGroup {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  gap: 3px;
+}
+
+.arcadePill {
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.arcadePill.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.arcadePill:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Help Drawer */
+.arcadeHelpDrawer {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.arcadeHelpHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.arcadeHelpTag {
+  font: 800 12px/1 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.arcadeHelpHead h3 {
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.arcadeHelpList {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.arcadeHelpFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Main Stage */
+.arcadeStage {
+  background: #0d1614;
+  color: #f8fafc;
+  border-radius: 24px;
+  border: 2px solid #ffffff1a;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 22px 50px #04130f2b;
+  touch-action: manipulation;
+}
+
+.arcadeHudBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arcadeHudChip {
+  background: #ffffff12;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 78px;
+}
+
+.arcadeHudChip small {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.arcadeHudChip strong {
+  font-size: 16px;
+  font-weight: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.textAmber {
+  color: #ffbd18 !important;
+}
+
+.arcadeHearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+}
+
+.arcadeHudStatus {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.arcadeHudPause {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #101d19eb;
+  border: 1px solid #ffffff40;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.arcadeHudPause:hover {
+  background: #ffbd18;
+  color: var(--ink);
+}
+
+.arcadePowerStrip {
+  position: absolute;
+  inset: 10px 60px auto 10px;
+  pointer-events: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.powerTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.power-magnet {
+  background: #0c4a6e;
+  color: #7dd3fc;
+}
+
+.power-turbo {
+  background: #78350f;
+  color: #fde047;
+}
+
+.power-shield {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+/* Cadence Meter in Speed Oval */
+.arcadeCadenceBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff0f;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+
+.cadenceFootTag strong {
+  color: #ffbd18;
+}
+
+.cadenceTrack {
+  flex: 1;
+  height: 12px;
+  border-radius: 99px;
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffffff1c;
+}
+
+.cadenceZone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 30%;
+  width: 42%;
+  background: linear-gradient(90deg, #10b98188, #ffbd18bb, #10b98188);
+}
+
+.cadenceNeedle {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #fff;
+}
+
+.cadenceStats {
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+/* Canvas Viewport & Overlays */
+.arcadeCanvasWrap {
+  position: relative;
+  width: 100%;
+  display: grid;
+  min-height: clamp(270px, 40svh, 440px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #070d0c;
+  border: 1px solid #ffffff16;
+}
+
+.arcadeCountdownOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.arcadeCountdownOverlay span {
+  font: 400 clamp(56px, 9vw, 96px)/1 var(--display);
+  color: #ffbd18;
+  text-shadow: 0 8px 28px #000000cc;
+  animation: pop 0.35s ease;
+}
+
+.arcadeOverlay {
+  position: relative;
+  background: rgb(6 15 13 / 75%);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  z-index: 4;
+}
+
+.arcadeStartOverlay {
+  background: rgb(6 15 13 / 44%);
+}
+
+.arcadeOverlayCard {
+  width: min(100%, 490px);
+  background: #11221ef5;
+  border: 1px solid #ffffff24;
+  border-radius: 20px;
+  padding: 16px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 22px 44px #00000070;
+}
+
+.arcadeOverlayCard.finishCard {
+  width: min(100%, 510px);
+  padding: 14px 18px;
+  gap: 8px;
+  text-align: left;
+  align-items: stretch;
+}
+
+.finishCard .arcadeGradeBadge {
+  width: 50px;
+  height: 50px;
+  font-size: 30px;
+  border-radius: 13px;
+}
+
+.finishCard h3 {
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+.finishCard .arcadeFinishScore {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.finishCard .arcadeStatBox {
+  padding: 6px 8px;
+}
+
+.finishCard .arcadeBtnPrimary,
+.finishCard .arcadeBtnGhost {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.arcadeOverlayKicker {
+  font: 800 12px/1.2 "Manrope Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffbd18;
+}
+
+.arcadeOverlayCard h3 {
+  font-family: var(--display);
+  font-size: clamp(22px, 3vw, 32px);
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.arcadeOverlayCard p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.arcadeOverlayActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.arcadeBtnPrimary,
+.arcadeBtnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 850;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+
+.arcadeBtnPrimary {
+  background: var(--red);
+  color: var(--ink);
+}
+
+.arcadeBtnPrimary:hover {
+  background: color-mix(in srgb, var(--red) 75%, white);
+  transform: translateY(-2px);
+}
+
+.arcadeBtnGhost {
+  background: #ffffff18;
+  color: #fff;
+  border: 1px solid #ffffff22;
+}
+
+.arcadeBtnGhost:hover {
+  background: #ffffff29;
+}
+
+.arcadeOverlayLink {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #cbd5e1;
+}
+
+.arcadeOverlayLink:hover {
+  color: #ffbd18;
+}
+
+/* Finish Card Details */
+.arcadeFinishTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arcadeGradeBadge {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font: 400 38px/1 var(--display);
+  flex: none;
+}
+
+.grade-S {
+  background: linear-gradient(135deg, #f59e0b, #ffbd18);
+  color: #062e24;
+}
+
+.grade-A {
+  background: #10b981;
+  color: #042f2e;
+}
+
+.grade-B {
+  background: #38bdf8;
+  color: #082f49;
+}
+
+.grade-C {
+  background: #475569;
+  color: #f8fafc;
+}
+
+.arcadeFinishMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arcadeFinishPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arcadeNewBest {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #10b981;
+  color: #022c22;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.arcadeFinishScore {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffbd18;
+}
+
+.arcadeFinishScore span {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.arcadeFinishStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.arcadeStatBox {
+  background: #ffffff0f;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.arcadeStatBox small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.arcadeStatBox strong {
+  font-size: 14px;
+  font-weight: 850;
+  color: #fff;
+}
+
+.arcadeUnlockedList {
+  background: #ffffff0d;
+  border: 1px solid #ffbd1844;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arcadeUnlockedList > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  color: #ffbd18;
+}
+
+.arcadeUnlockedList > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arcadeUnlockedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0b1614;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+}
+
+.arcadeUnlockedChip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.arcadeFinishLinks {
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff1a;
+}
+
+/* Tactile Arcade Controls */
+.arcadeEdgeControls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.arcadeSteerRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.arcadeSteerBtn {
+  user-select: none;
+  touch-action: manipulation;
+  background: #172824;
+  color: #f8fafc;
+  border: 1px solid #ffffff1f;
+  border-bottom: 4px solid #040908;
+  border-radius: 14px;
+  padding: 11px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition:
+    transform 0.1s,
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.arcadeSteerBtn span {
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.arcadeSteerBtn small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.arcadeSteerBtn:enabled:hover {
+  background: #1f3631;
+}
+
+.arcadeSteerBtn.cadenceReady {
+  border-color: #ffbd18;
+  box-shadow: inset 0 0 0 1px #ffbd1866;
+}
+
+.arcadeSteerBtn.lit,
+.arcadeSteerBtn:enabled:active {
+  background: #ffbd18;
+  color: #062e24;
+  transform: translateY(2px);
+}
+
+.arcadeSteerBtn.lit small,
+.arcadeSteerBtn:enabled:active small {
+  color: #062e24;
+}
+
+.arcadeCarveBtn,
+.arcadeLeanBtn {
+  touch-action: none;
+}
+
+.arcadeJumpBtn,
+.arcadeTrickBtn {
+  border-color: #38bdf844;
+}
+
+.arcadeBankBtn {
+  border-color: #34d39955;
+}
+
+.arcadeSteerBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.arcadeBtnSmall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #ffffff18;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.arcadeBtnSmall.lightBtn {
+  background: var(--wash-strong);
+  color: var(--ink);
+}
+
+.arcadeBtnSmall.lightBtn:hover {
+  background: var(--red);
+}
+
+.arcadeBtnDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* Badge Toast */
+.arcadeToast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--red);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 18px 36px #00000045;
+  animation: enter 0.3s ease;
+}
+
+.arcadeToastIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.arcadeToast small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.arcadeToast strong {
+  font-size: 14px;
+  font-weight: 850;
+}
+
+/* Ranks Button & Finish Leaderboard Elements */
+.arcadeRanksBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.arcadeRanksBtn:hover {
+  background: var(--red);
+}
+
+.arcadeFinishRank {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #ffbd181a;
+  border: 1px solid #ffbd1855;
+  color: #fde68a;
+  font-size: 13px;
+}
+
+.arcadeFinishRank svg {
+  color: #ffbd18;
+  flex: none;
+}
+
+.arcadeFinishCallsign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #ffffff0a;
+  border: 1px solid #ffffff1a;
+  border-radius: 12px;
+  padding: 7px 10px;
+}
+
+.arcadeFinishCallsign label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.arcadeFinishCallsign > div {
+  display: flex;
+  flex: 1;
+  min-width: 170px;
+  gap: 6px;
+}
+
+.arcadeFinishCallsign input {
+  flex: 1;
+  min-width: 0;
+  background: #0a1412;
+  border: 1px solid #ffffff29;
+  border-radius: 99px;
+  padding: 6px 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.arcadeFinishCallsign input::placeholder {
+  color: #64748b;
+}
+
+/* Saved Progress */
+.arcadeSaveGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+.arcadeSaveGrid > div,
+.arcadeSaveGrid form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.arcadeSaveGrid h3,
+.arcadeSaveChoice h3 {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.arcadeSaveGrid p,
+.arcadeSaveChoice p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.arcadeSaveCode {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--wash);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.arcadeSaveGrid input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.arcadeSaveActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arcadeSaveChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Moderation */
+.arcadeModTitle {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 44px);
+  text-transform: uppercase;
+}
+
+.arcadeModList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arcadeModList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.arcadeModList strong,
+.arcadeModList small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.arcadeModList small {
+  color: var(--muted);
+}
+
+/* Leaderboard Panel */
+.arcadeLbSection {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  border-radius: 22px;
+  padding: clamp(20px, 2.8vw, 34px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.arcadeLbSection.isCompact {
+  border: 0;
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.arcadeLbHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arcadeLbHeader h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 2.8vw, 40px);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.arcadeCallsignForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arcadeCallsignInputWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--muted);
+}
+
+.arcadeCallsignInputWrap:has(input:focus-visible) {
+  outline: 3px solid #258bff;
+  outline-offset: 2px;
+}
+
+.arcadeCallsignInputWrap input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+  width: 150px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.arcadeLbTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arcadeLbTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.arcadeLbTab:hover {
+  background: var(--wash-strong);
+}
+
+.arcadeLbTab.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.arcadeLbToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.arcadeLbSubNote {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.arcadeBenchToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.arcadeBenchToggle.active {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+  color: var(--ink);
+}
+
+.arcadeLbEmpty {
+  background: var(--wash);
+  border: 1px dashed color-mix(in srgb, var(--ink) 19%, transparent);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.arcadeLbEmpty h3 {
+  font-size: 20px;
+  font-weight: 850;
+  color: var(--ink);
+}
+
+.arcadeLbEmpty p {
+  max-width: 40ch;
+  font-size: 14px;
+}
+
+/* Top-3 Podium */
+.arcadePodium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.arcadePodiumCard {
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  border-radius: 18px;
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.arcadePodiumCard.rank-1 {
+  order: 2;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #f59e0b;
+  padding-top: 20px;
+  box-shadow: 0 12px 28px #f59e0b22;
+}
+
+.arcadePodiumCard.rank-2 {
+  order: 1;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border-color: #94a3b8;
+}
+
+.arcadePodiumCard.rank-3 {
+  order: 3;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fb923c;
+}
+
+.arcadePodiumCard.isPlayer {
+  box-shadow: 0 0 0 2px #0ea5a0;
+}
+
+.arcadePodiumCard.isHighlighted {
+  box-shadow:
+    0 0 0 2px var(--red),
+    0 12px 28px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.arcadePodiumHead {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arcadePodiumRank {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.arcadePodiumAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.arcadePodiumCard strong {
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--ink);
+}
+
+.arcadePodiumScore {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.arcadePodiumScore small {
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.arcadePodiumMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.arcadeSourceTag {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.src-player {
+  background: #0ea5a0;
+  color: #fff;
+}
+
+.src-academy {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--muted);
+}
+
+.src-global {
+  background: #4f46e5;
+  color: #fff;
+}
+
+/* Ranked Rows */
+.arcadeLbList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arcadeLbRow {
+  display: grid;
+  grid-template-columns: 44px 1.2fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  font-size: 13.5px;
+}
+
+.arcadeLbRow.isPlayer {
+  background: #ecfdf5;
+  border-color: #0ea5a066;
+}
+
+.arcadeLbRow.isHighlighted {
+  background: #fef9c3;
+  border-color: #f59e0b;
+}
+
+.arcadeLbRank {
+  font-weight: 900;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.arcadeLbIdentity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.arcadeLbIdentity strong {
+  font-weight: 850;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arcadeLbMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: capitalize;
+  flex-wrap: wrap;
+}
+
+.arcadeLbStreak {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #d97706;
+}
+
+.arcadeLbTrailing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arcadeLbScore {
+  font-size: 16px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 56px;
+  text-align: right;
+}
+
+/* Leaderboard Modal */
+.arcadeModalDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 24px), 780px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 28px 60px #00000055;
+}
+
+.arcadeModalDialog::backdrop {
+  background: rgb(4 15 12 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.arcadeModalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--wash-strong);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.arcadeModalClose:hover {
+  background: var(--red);
+}
+
+/* Hub Hero Actions */
+.arcadeHeroActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Today's Skate Goals */
+.arcadeGoalsSection {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  border-radius: 22px;
+  padding: clamp(18px, 2.6vw, 30px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.arcadeGoalsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.arcadeGoalsHead h2 {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.5vw, 36px);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.arcadeGoalSweep {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #fef9c3;
+  border: 1px solid #f59e0b55;
+  color: #78350f;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.arcadeGoalSweep.claimed {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #064e3b;
+}
+
+.arcadeGoalsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.arcadeGoalCard {
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arcadeGoalCard.done {
+  background: #ecfdf5;
+  border-color: #10b98166;
+}
+
+.arcadeGoalTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcadeGoalXp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.arcadeGoalCounter {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.arcadeGoalCard strong {
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--ink);
+}
+
+.arcadeGoalCard p {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.arcadeGoalTrack {
+  height: 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.arcadeGoalFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.arcadeGoalPlayLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 850;
+  color: var(--accent);
+  width: fit-content;
+}
+
+.arcadeGoalPlayLink:hover {
+  color: #0ea5a0;
+}
+
+/* Cabinet Card Enhancements */
+.cabinetPosterLink {
+  display: block;
+}
+
+.cabinetModeLink {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  color: var(--muted);
+  transition: background 0.18s, color 0.18s;
+}
+
+.cabinetModeLink:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cabinetProgressWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cabinetProgressLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.cabinetProgressTrack {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.cabinetProgressFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.cabinetActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cabinetGuideBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--wash-strong);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  transition: background 0.18s;
+}
+
+.cabinetGuideBtn:hover {
+  background: var(--red);
+}
+
+/* Trophy Cabinet Enhancements */
+.arcadeTrophyTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.arcadeBadgeBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arcadeBadgeTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.arcadeBadgeProgressText {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.arcadeBadgeProgressTrack {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.arcadeBadgeProgressFill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.arcadeBadgePlayLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 850;
+  color: var(--accent);
+  margin-top: 2px;
+  width: fit-content;
+}
+
+.arcadeBadgePlayLink:hover {
+  color: #0ea5a0;
+}
+
+/* TopBar Guide Pill */
+.arcadeGuideBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.arcadeGuideBtn:hover,
+.arcadeGuideBtn.active {
+  background: var(--red);
+}
+
+/* Live Medal Progress Bar inside Stage */
+.arcadeMedalTrackBar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #ffffff0a;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+.arcadeMedalTrackLabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 750;
+  color: #cbd5e1;
+}
+
+.arcadeMedalTrackCurrent {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.arcadeMedalTrackTarget {
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.arcadeMedalTrack {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: #ffffff1a;
+  overflow: hidden;
+}
+
+.arcadeMedalTrackFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.arcadeMedalTick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Game Guide Modal */
+.arcadeGuideModal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.arcadeGuideHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 36px;
+}
+
+.arcadeGuideDiscipline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.arcadeGuideHeader h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 38px);
+  text-transform: uppercase;
+}
+
+.arcadeGuideHeader p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.arcadeGuideTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arcadeGuideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arcadeGuideSteps {
+  display: grid;
+  gap: 10px;
+}
+
+.arcadeGuideStepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.arcadeGuideStepNum {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.arcadeGuideStepCard strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 850;
+  margin-bottom: 2px;
+}
+
+.arcadeGuideStepCard p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.arcadeGuideSubTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.arcadeGuideTipsBox,
+.arcadeGuideScoring {
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+
+.arcadeGuideTipsBox ul,
+.arcadeGuideScoring ul {
+  padding-left: 18px;
+  list-style: disc;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.arcadeGuideControls {
+  display: grid;
+  gap: 8px;
+}
+
+.arcadeGuideControlRow {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  font-size: 13px;
+}
+
+.arcadeGuideKeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.arcadeKbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--ink) 19%, transparent);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 13%, transparent);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.arcadeGuideTouch {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.arcadeGuideModes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.arcadeGuideModeCard {
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.arcadeGuideModeCard small {
+  display: block;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.arcadeGuideModeCard strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 850;
+  margin: 2px 0 4px;
+}
+
+.arcadeGuideModeCard p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.arcadeGuideMedalGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.arcadeGuideMedalCard {
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.arcadeGuideMedalTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.arcadeGuideMedalCard strong {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.arcadeGuideDiffGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.arcadeGuideDiffGrid > div {
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.arcadeGuideDiffGrid small {
+  display: block;
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.arcadeGuideDiffGrid span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.arcadeGuideFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.arcadeGuideShortcutHint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Leaderboard Notice & Standing */
+.arcadeLbNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.arcadeLbNotice svg {
+  color: var(--accent);
+  flex: none;
+  margin-top: 2px;
+}
+
+.arcadeStandingChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #ecfdf5;
+  border: 1px solid #0ea5a055;
+  color: #064e3b;
+  font-size: 12.5px;
+  font-weight: 800;
+  width: fit-content;
+}
+
+/* Cadence Sweet Highlight */
+.arcadeCadenceBar.inSweet {
+  border: 1px solid #34d39988;
+  background: #10b9811c;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .arcadeHeroWrap {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadeGoalsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadeBadgeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Shivaji Park Slalom 3D WebGL stage & overlays */
+.slalom3dWrap {
+  position: relative;
+  overflow: hidden;
+  background: #09162b;
+}
+
+.slalom3dCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.slalom3dZonePill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(9, 22, 43, 0.72);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  color: #5eead4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.slalom3dPops {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.slalom3dPop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+.arcadeSteerBtn.accent {
+  border-color: #ffbd1888;
+  background: #233022;
+}
+
+.arcadeSteerBtn.accent svg {
+  color: #ffbd18;
+}
+
+@media (max-width: 640px) {
+  .arcadeBadgeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadeGuideControlRow {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .arcadeGuideModes,
+  .arcadeGuideDiffGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadeGuideMedalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arcadePodium {
+    grid-template-columns: 1fr;
+  }
+
+  .arcadePodiumCard.rank-1,
+  .arcadePodiumCard.rank-2,
+  .arcadePodiumCard.rank-3 {
+    order: 0;
+  }
+
+  .arcadeLbRow {
+    grid-template-columns: 36px 1fr auto;
+  }
+
+  .arcadeLbMeta {
+    grid-column: 2 / -1;
+  }
+
+  .arcadeFinishStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .arcadeGameShell {
+    gap: 8px;
+  }
+
+  .arcadeTopBar,
+  .arcadeTopLeft,
+  .arcadeTopRight,
+  .arcadeSubHeader,
+  .arcadeConfigRow {
+    gap: 6px;
+  }
+
+  .arcadeTopBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .arcadeTopLeft {
+    flex-wrap: nowrap;
+  }
+
+  .arcadeBackLink,
+  .arcadeGameSelect {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .arcadeGameSelect {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .arcadeSwitcher,
+  .arcadeTopRight .arcadeBestChip,
+  .arcadeToolLabel {
+    display: none;
+  }
+
+  .arcadeTopRight .arcadeIconBtn,
+  .arcadeTopRight .arcadeRanksBtn,
+  .arcadeTopRight .arcadeGuideBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .arcadePill {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .arcadeStage {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .arcadeHudBar {
+    gap: 4px;
+  }
+
+  .arcadeHudChip {
+    min-width: 0;
+    flex: 1 0 auto;
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+
+  .arcadeHudChip small {
+    font-size: 12px;
+  }
+
+  .arcadeHudChip strong {
+    font-size: 13px;
+  }
+
+  .arcadeHudStatus {
+    flex: 1 0 100%;
+    font-size: 12px;
+  }
+
+  .arcadeCanvasWrap {
+    min-height: clamp(220px, 37svh, 340px);
+    border-radius: 12px;
+  }
+
+  .arcadeOverlay {
+    padding: 8px;
+  }
+
+  .arcadeOverlayCard {
+    padding: 12px;
+  }
+
+  .arcadeOverlayCard p {
+    font-size: 13px;
+  }
+
+  .arcadeEdgeControls,
+  .arcadeSteerRow {
+    gap: 4px;
+  }
+
+  .arcadeSteerBtn {
+    min-height: 58px;
+    padding: 5px 3px;
+    text-align: center;
+    border-radius: 9px;
+    line-height: 1.16;
+  }
+
+  .arcadeSteerBtn span,
+  .arcadeSteerBtn small {
+    font-size: 12px;
+  }
+
+  .arcadeSteerBtn svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (max-width: 360px) {
+  .arcadeCanvasWrap {
+    min-height: clamp(206px, 31svh, 260px);
+  }
+
+  .arcadeStage {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabinetCard,
+  .cabinetSvg,
+  .cabinetPlayBtn,
+  .arcadeRankFill,
+  .arcadeToast {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Full-screen play: the stage covers the site while a run is open */
+html.arcadeFull {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.arcadeStage.isFull {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.isFull .arcadeHudBar {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(66px + env(safe-area-inset-right));
+  z-index: 3;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.isFull .arcadeHudChip {
+  background: #07120fb8;
+}
+
+.isFull .arcadeHudStatus {
+  flex: 0 1 auto;
+  text-shadow: 0 1px 6px #000;
+}
+
+.isFull .arcadeMedalTrackBar,
+.isFull .slalom3dZonePill {
+  display: none;
+}
+
+.isFull .arcadeCanvasWrap {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.isFull .arcadeHudPause {
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  z-index: 3;
+}
+
+.isFull .arcadeOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow-y: auto;
+}
+
+.arcadeStage.isFull:has(.arcadeOverlay) .arcadeHudBar {
+  display: none;
+}
+
+.isFull .arcadeSteerRow {
+  width: min(100%, 860px);
+  margin-inline: auto;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+}
+
+.arcadeFull .arcadeToast {
+  z-index: 1100;
+}
+
+@media (max-width: 640px) {
+  .isFull .arcadeHudBar {
+    gap: 4px;
+  }
+
+  .isFull .arcadeHudChip {
+    flex: 0 1 auto;
+  }
+}
