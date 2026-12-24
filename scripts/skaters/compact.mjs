@@ -15,7 +15,7 @@ for (const name of ["artistic", "slalom"]) {
     const dest = root + "lite/" + file;
     if (!file.startsWith("stride-")) {
       await source
-        .resize((file === "turn" ? 9 : 6) * 156)
+        .resize((file === "turn.webp" ? 9 : 6) * 156)
         .webp({ quality: 86 })
         .toFile(dest);
       continue;

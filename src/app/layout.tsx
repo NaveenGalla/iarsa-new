@@ -7,6 +7,7 @@ import "./campaign.css";
 import "./journey.css";
 import "./logo.css";
 import "./theme.css";
+import "./mobile.css";
 import { Nav, Brand } from "@/components/layout/Nav";
 import { ContactBar } from "@/components/layout/ContactBar";
 import { WheelCursor } from "@/components/WheelCursor";

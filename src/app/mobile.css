@@ -1,0 +1,186 @@
+/* Phone layout. Loaded last, so it settles what the wider layouts leave open. */
+
+@media (max-width: 740px) {
+  /* Tight tracking closes the gaps between words at phone sizes. */
+  main > section > h2,
+  :is(.lineTitle, .finder, .journeyHead, .nationalsSpotMain, .academy) h2,
+  :is(.roster, .archive, #about-faq, .skills, .achSection, .sessions) h2,
+  .paths h3,
+  .footHeadline a {
+    word-spacing: 0.09em;
+  }
+
+  /* The logo's skates roll in from off screen; don't let them widen the page. */
+  .masthead,
+  footer {
+    overflow-x: clip;
+  }
+  .masthead .menu {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .masthead:not(.homeNav) .menu {
+    margin-right: -10px;
+  }
+
+  /* Give the link under a heading room to breathe. */
+  .paths .lineTitle {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .roster > div > .textLink {
+    margin-top: 18px;
+  }
+
+  /* Numbers share one width, so the names beside them line up. */
+  .roster small,
+  .finder button small,
+  .finder button span {
+    font-variant-numeric: tabular-nums;
+  }
+  .rosterRole {
+    padding-left: 32px;
+  }
+  .kicker i {
+    flex: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Lifetime total on its own row, the other three side by side. */
+  .proofStripStats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px 12px;
+  }
+  .proofStatPrimary {
+    grid-column: 1 / -1;
+  }
+  .proofStat span {
+    max-width: 9em;
+    line-height: 1.35;
+  }
+  .proofStripCta {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .nationalsSpot {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 20px;
+  }
+  .nationalsSpotActions .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 16px;
+  }
+  .nationalsBoard {
+    padding: 18px 14px;
+  }
+  .natBoardTop {
+    align-items: start;
+  }
+  .natBoardDivider {
+    height: 100%;
+  }
+  .natBoardStat {
+    display: block;
+  }
+  .natBoardStat > div {
+    margin-top: 8px;
+  }
+
+  body .achLatestRight,
+  body .achLatestMedals {
+    width: 100%;
+  }
+  body .achLatestMedals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body .achLatestMedals > div {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+  body .achLatestMedals span {
+    letter-spacing: 0.02em;
+  }
+
+  /* Line the button up with the text above it. */
+  body .sessions .btn {
+    margin-left: 5%;
+  }
+}
+
+/* Skater cards: the skater gets the full width, with the words underneath. */
+@media (max-width: 560px) and (orientation: portrait) {
+  .paths .routineTrack .sportPoster {
+    aspect-ratio: 0.84;
+    max-height: 78svh;
+    background: radial-gradient(
+      circle at 50% 40%,
+      var(--paper),
+      color-mix(in srgb, var(--paper) 86%, var(--accent)) 72%
+    );
+  }
+  .paths .routineTrack.slalom .sportPoster {
+    background: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--paper) 88%, var(--accent)),
+      color-mix(in srgb, var(--paper) 68%, var(--accent)) 72%
+    );
+  }
+  .paths .sportPoster .performer {
+    inset: 5% 0 auto;
+    width: 100%;
+    height: 71%;
+  }
+  .paths .routineLink {
+    grid-template: auto 1fr auto / minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: end;
+    padding: 20px;
+  }
+  .paths .routineLink .kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .paths .routineLink .routineCopy {
+    grid-area: 3 / 1;
+    width: auto;
+  }
+  .paths .routineLink b {
+    grid-area: 3 / 2;
+  }
+  .paths .routineCopy h3 {
+    font-size: 34px;
+    letter-spacing: -0.06em;
+  }
+  .paths .routineCopy p {
+    max-width: none;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .paths .routineTrack .routineToggle {
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  body .achSection :is(th, td) {
+    padding-inline: 3px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}

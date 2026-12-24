@@ -158,6 +158,57 @@
   }
 }
 
+/* On phone cards the words sit under the skater, so fly down the sides and
+   cross in the gap between the cards. */
+@media (max-width: 560px) and (orientation: portrait) {
+  .flight {
+    animation-name: visitPhone;
+    animation-duration: 16s;
+  }
+}
+@keyframes visitPhone {
+  0%,
+  100% {
+    transform: translate(90%, 14%);
+  }
+  12% {
+    transform: translate(92%, 28%);
+  }
+  22% {
+    transform: translate(89%, 50%);
+  }
+  32% {
+    transform: translate(91%, 64%);
+  }
+  40% {
+    transform: translate(89%, 77%);
+  }
+  50% {
+    transform: translate(90%, 50%);
+  }
+  58% {
+    transform: translate(50%, 50%);
+  }
+  64% {
+    transform: translate(11%, 50%);
+  }
+  72% {
+    transform: translate(8%, 63%);
+  }
+  79% {
+    transform: translate(10%, 76%);
+  }
+  86% {
+    transform: translate(11%, 50%);
+  }
+  92% {
+    transform: translate(50%, 50%);
+  }
+  96% {
+    transform: translate(88%, 49%);
+  }
+}
+
 /* The two card controls also pause the shared butterfly together. */
 .flight:not(:has(~ * button:enabled canvas)),
 .flight:not(:has(~ * button:enabled canvas)) :is(svg, .wings) {

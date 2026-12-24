@@ -13,16 +13,17 @@ export async function frames(
 ) {
   const root = basePath + "/routines/" + (artistic ? "artistic" : "slalom") + "/";
   const ctx = canvas.getContext("2d")!;
-  const connection = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
+  const { connection, deviceMemory = 8 } = navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+    deviceMemory?: number;
+  };
+  // Half-size art is only for slow connections and very small devices. Screen
+  // width and core count say nothing about either: iPhones report few cores.
   const compact =
     !!connection?.saveData ||
     ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "") ||
-    matchMedia("(max-width: 600px)").matches ||
-    navigator.hardwareConcurrency <= 4;
+    deviceMemory <= 2;
+  const phone = !compact && matchMedia("(max-width: 600px)").matches;
   const cols = compact ? 2 : 4;
   // Bundle the anchors with their sheet revision, including on client navigation.
   const { poses, scale, neck, cycleDistance, revision } = artistic
@@ -57,7 +58,7 @@ export async function frames(
     const url =
       root +
       (key.startsWith("stride-") ? "scroll/" : "") +
-      (compact ? "lite/" : "") +
+      (compact ? "lite/" : phone ? "phone/" : "") +
       key +
       ".webp?v=" +
       revision;
@@ -122,15 +123,16 @@ export async function frames(
   }
   function resize() {
     const size = Math.min(
-      compact ? 352 : 528,
+      compact ? 352 : phone ? 960 : 528,
       Math.round(
         Math.min(canvas.clientWidth, canvas.clientHeight) *
-          Math.min(2, devicePixelRatio),
+          Math.min(phone ? 3 : 2, devicePixelRatio),
       ),
     );
     if (canvas.width === size && canvas.height === size) return;
     canvas.width = canvas.height = size;
     ctx.setTransform(size, 0, 0, size, 0, 0);
+    ctx.imageSmoothingQuality = "high";
   }
   const layer = document.createElement("canvas");
   layer.width = layer.height = compact ? 156 : 312;
