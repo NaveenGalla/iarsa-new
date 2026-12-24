@@ -418,11 +418,15 @@ export function JourneyRoad({ steps }: { steps: RoadStep[] }) {
       else last = 0;
     };
 
+    // On leaving the page, the section goes before the cleanup below runs, so a
+    // last resize or scroll can still arrive with nothing left to measure.
     const onScroll = () => {
+      if (!wrap.current) return;
       read();
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const onResize = () => {
+      if (!wrap.current) return;
       measure();
       onScroll();
     };
